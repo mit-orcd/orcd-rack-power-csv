@@ -19,17 +19,22 @@ from enum import IntEnum
 from pathlib import Path
 
 from rack_power_csv import DISTRIBUTION, PROGRAM
+from rack_power_csv.collect import run_collect
+from rack_power_csv.output import OutputError, run_record, write_run
 from rack_power_csv.portal import protocol
 from rack_power_csv.portal.client import PortalClient
 from rack_power_csv.portal.errors import LoginRequired, PortalError, SessionStateError
 from rack_power_csv.portal.session import BrowserSession
 from rack_power_csv.probe import run_probe
-from rack_power_csv.settings import Settings, SettingsError, load_settings
+from rack_power_csv.schema import format_kilowatts
+from rack_power_csv.settings import Settings, SettingsError, describe, load_settings
+from rack_power_csv.summary import summarise
 from rack_power_csv.timestamps import iso_utc, utc_now
 from rack_power_csv.topology import (
     Topology,
     TopologyError,
     TopologyNotFound,
+    checksum,
     describe_changes,
     load_topology,
     save_topology,
@@ -121,6 +126,56 @@ def _previous_topology(path: Path) -> Topology | None:
         return None
 
 
+def collect(settings: Settings, args: argparse.Namespace, connect: Connect) -> ExitCode:
+    topology = _topology_for_collect(settings)
+    with connect(settings) as (client, _):
+        progress(f"Reading {len(topology.populated)} pods.")
+        result = run_collect(client, topology, clock=utc_now, report=progress)
+    if len(result.failed) == len(result.outcomes):
+        progress("Could not read any pod; nothing written.")
+        return ExitCode.PORTAL_FAILED
+
+    summary = summarise(result.run_at, result.rows)
+    record = run_record(
+        result,
+        program=PROGRAM,
+        settings=describe(settings),
+        topology=topology,
+        topology_checksum=checksum(settings.paths.topology_file),
+    )
+    directory = write_run(settings.paths.output_root, result, summary, record)
+
+    total = summary[-1]
+    print(f"Wrote {directory}")
+    print(
+        f"Total: {format_kilowatts(total.power_w)} kW from {total.racks_reported} "
+        f"of {total.racks_expected} racks"
+    )
+    for outcome in result.failed:
+        print(f"Not read: {outcome.pod}: {outcome.error}")
+    if result.drifted:
+        print(
+            f"{len(result.drifted)} racks differ from the topology "
+            f"(see the status column); run: {DISTRIBUTION} probe"
+        )
+    return ExitCode.INCOMPLETE if result.failed else ExitCode.OK
+
+
+def _topology_for_collect(settings: Settings) -> Topology:
+    try:
+        topology = load_topology(settings.paths.topology_file)
+    except TopologyNotFound as exc:
+        raise TopologyError(f"{exc}; run: {DISTRIBUTION} probe") from None
+    if topology.base_url != settings.portal.base_url:
+        raise TopologyError(
+            f"the topology was probed from {topology.base_url} but the settings point at "
+            f"{settings.portal.base_url}; run: {DISTRIBUTION} probe"
+        )
+    if not topology.populated:
+        raise TopologyError(f"the topology holds no racks; run: {DISTRIBUTION} probe")
+    return topology
+
+
 class _Parser(argparse.ArgumentParser):
     """Exits with the usage code, leaving argparse's default of 2 for login required."""
 
@@ -149,6 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
     probing.add_argument(
         "--dry-run", action="store_true", help="show what changed without writing the file"
     )
+    _add(commands, "collect", collect, "write the current power of every rack as one run")
     return parser
 
 
@@ -170,7 +226,7 @@ def main(argv: list[str] | None = None, *, connect: Connect = connect) -> int:
     except PortalError as exc:
         progress(f"Could not read the portal after {exc.attempts} attempt(s): {exc}")
         return int(ExitCode.PORTAL_FAILED)
-    except (SettingsError, TopologyError, SessionStateError) as exc:
+    except (SettingsError, TopologyError, OutputError, SessionStateError) as exc:
         progress(f"Error: {exc}")
         return int(ExitCode.USAGE)
 
