@@ -1,7 +1,8 @@
 # Plan 02: version 1, probe and collect
 
 - **Written:** 2026-12-13
-- **Status:** approved 2026-12-13; implementation in progress
+- **Status:** approved 2026-12-13; implemented 2026-12-13. What was built, and where it departs
+  from this plan, is recorded in section 14
 - **Builds on:** [plan 01](20261213-01-bootstrap-and-plan-v1.md) and the
   [portal recon of 2026-12-13](../portal-recon-20261213.md)
 
@@ -463,3 +464,33 @@ is what the plan above assumes.
    collect exit non-zero.
 7. **Test fixtures.** Synthetic, not real captures, so no real facility data is committed
    beyond the topology file.
+
+## 14. Outcome and departures
+
+Added after implementation. Sections 1 to 13 are left as approved.
+
+All six milestones were completed, each as its own commit, with the checks in section 11 passing
+against the live portal. The seven recommendations in section 13 were implemented as written.
+
+**Departures from the plan:**
+
+- **Two more small modules.** `timestamps.py` holds timestamp formatting and parsing, and
+  `files.py` holds the atomic file write. Section 4.3 put timestamp formats in `output.py`, but
+  the topology file needs them too, and `topology.py` should not depend on the output module.
+- **Status and side words live in `model.py`**, as enumerations, not in `schema.py`. The schema
+  renders rows built from those types, so the words have to be defined below it.
+- **An unchanged topology is not rewritten.** If a probe finds nothing different, the file is
+  left as it is, so its generation time and its git history change only when its content does.
+- **Collect checks the topology against the settings.** It stops with exit code 1 if the
+  topology was probed from a different portal address, or holds no racks.
+- **Rule tests.** The column-name test covers the multi-word column names. Single words such as
+  `row` and `pod` are also field names in the topology file, so they cannot be exclusive.
+
+**Learned from the live portal:**
+
+- Fully empty pairs exist and are read as empty without error, which settles the item left
+  unverified by the recon.
+- Many racks report exactly 0 W without being flagged as lacking bus plugs. They are written as
+  `ok` with zeros, as the portal reports them.
+- The Playwright version that was resolved needed a newer browser build than the one already on
+  the machine, so `uv run playwright install chromium` is a required install step.

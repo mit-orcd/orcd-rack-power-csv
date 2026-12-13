@@ -76,6 +76,8 @@ Four of the 33 advertised pairs were sampled:
 - No fully empty pair was sampled, so its exact shape is **unverified**. It is expected to be a
   list of nulls. The page script also checks for a top-level `error` key, which was never seen.
   The probe must handle both and will establish the facts for all pairs.
+- Later the same day, the first full probe found advertised pairs with no racks. They were
+  read as empty without error.
 
 ### 2.3 Are there keys beyond those known from row 9 pod A?
 
