@@ -7,7 +7,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from builders import FakePortal
 
+from rack_power_csv.portal.client import PortalClient
 from rack_power_csv.settings import Settings, load_settings
 
 REPO = Path(__file__).resolve().parents[1]
@@ -61,3 +63,20 @@ def settings(write_settings, settings_tables) -> Settings:
 @pytest.fixture
 def fixed_time() -> datetime:
     return datetime(2026, 12, 13, 14, 25, 1, tzinfo=UTC)
+
+
+@pytest.fixture
+def portal(settings) -> FakePortal:
+    return FakePortal(settings.portal.base_url)
+
+
+@pytest.fixture
+def sleeps() -> list[float]:
+    return []
+
+
+@pytest.fixture
+def client(portal, settings, sleeps, fixed_time) -> PortalClient:
+    return PortalClient(
+        portal, settings.portal, clock=lambda: fixed_time, sleep=sleeps.append, timer=lambda: 0.0
+    )

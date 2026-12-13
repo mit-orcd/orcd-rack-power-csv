@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Synthetic page with the same structure as the portal's, and invented rows, pods and racks. -->
+<html lang="en">
+  <head><title>Pod</title></head>
+  <body>
+    <form id="search"><input type="text" name="rownum" value="not-a-radio"></form>
+    <div class="col-12 col-lg-10">
+      <form id="podselect" role="form" aria-label="Pod selection">
+        <div class="form-row justify-content-center">
+          <div class="input-group col-lg-8 mb-3" aria-label="Row Numbers">
+            <div class="input-group-prepend"><span class="input-group-text">ROW</span></div>
+            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+              <label class="btn btn-info">
+                <input type="radio" name="rownum" value="91" id="R91_radio" autocomplete="off">91
+              </label>
+              <label class="btn btn-info">
+                <input type="radio" name="rownum" value="92" id="R92_radio" autocomplete="off">92
+              </label>
+              <label class="btn btn-info">
+                <input type="radio" name="rownum" value="93" id="R93_radio" autocomplete="off">93
+              </label>
+            </div>
+          </div>
+          <div class="input-group col-lg-4 mb-3" aria-label="Pod">
+            <div class="input-group-prepend"><span class="input-group-text">POD</span></div>
+            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+              <label class="btn btn-info">
+                <input type="radio" name="podletter" value="X" id="PX_radio" autocomplete="off">X
+              </label>
+              <label class="btn btn-info">
+                <input type="radio" name="podletter" value="Y" id="PY_radio" autocomplete="off">Y
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <form id="other"><input type="radio" name="theme" value="dark"></form>
+    <div class="row">
+      <div id='R91-PX-C02' class="col-sm-5 col-md-4 cabinet norack" data-placement='left'>
+        <div><span class="R91-PX-C02 active_power">---</span><span class="data_unit"> W</span></div>
+      </div>
+      <div id='R91-PX-C01' class="col-sm-5 col-md-4 cabinet norack" data-placement='right'>
+        <div><span class="R91-PX-C01 active_power">---</span><span class="data_unit"> W</span></div>
+      </div>
+    </div>
+  </body>
+</html>
