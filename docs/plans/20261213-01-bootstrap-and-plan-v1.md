@@ -1,7 +1,11 @@
 # Plan 01: bootstrap make_realtime_rack_summary_csv and write the version 1 plan document
 
 - **Written:** 2026-12-13
-- **Status:** approved 2026-12-13
+- **Status:** approved 2026-12-13; implemented 2026-12-13
+- **Outcome:** recon findings are in [`docs/portal-recon-20261213.md`](../portal-recon-20261213.md)
+  and the version 1 plan is [plan 02](20261213-02-v1-probe-and-collect.md). One departure from
+  section 5: the login and the requests were made by a single scratch script using the sibling
+  rewrite's helpers, not by its `spike` command, so the browser was opened once fewer.
 - **Paths:** `monitoring/...` paths are relative to the parent workspace
   `~/projects/power-work-r9/`, which holds this repo and its sibling projects.
 

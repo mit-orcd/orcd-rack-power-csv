@@ -13,8 +13,9 @@ timestamped directories suitable for later time series work.
 - **In this repo:** the probe and collect program, its config, its tests, its plans.
 - **Not in this repo:** plotting, scheduling, and the sibling projects in the parent directory.
 
-**Current state:** planning. No program code exists yet. See
-[`docs/plans/README.md`](docs/plans/README.md) for what is approved and what is next.
+**Current state:** planning. No program code exists yet. Plan 02 (version 1) is proposed and
+awaits the user's approval; do not start implementing it before then. See
+[`docs/plans/README.md`](docs/plans/README.md) for the status of each plan.
 
 ## 2. Navigation map
 
@@ -22,7 +23,8 @@ timestamped directories suitable for later time series work.
 |---|---|
 | Project overview and status | [`README.md`](README.md) |
 | Index of plans and their status | [`docs/plans/README.md`](docs/plans/README.md) |
-| The plan now being carried out | [`docs/plans/20261213-01-bootstrap-and-plan-v1.md`](docs/plans/20261213-01-bootstrap-and-plan-v1.md) |
+| The version 1 design: commands, config, outputs, modules, tests | [`docs/plans/20261213-02-v1-probe-and-collect.md`](docs/plans/20261213-02-v1-probe-and-collect.md) |
+| What the live portal returns (markup, JSON shape, timings) | [`docs/portal-recon-20261213.md`](docs/portal-recon-20261213.md) |
 | Markdown rules | [`agent-rules/RULES_FOR_MDR_MARKDOWN.md`](agent-rules/RULES_FOR_MDR_MARKDOWN.md) |
 | Diagram rules | [`agent-rules/MERMAID_DIAGRAM_RULES.md`](agent-rules/MERMAID_DIAGRAM_RULES.md) |
 
@@ -48,7 +50,8 @@ These are binding. They exist so that what the probe finds is written down once 
 - **One loader each.** Only the settings module and the topology module read those files.
   All other code receives the loaded object as a parameter. Nothing reads config at import time.
 - **No probed value in source.** No row numbers, pod letters, rack ids or rack counts in code,
-  default arguments, docs or README examples. Tests use their own small fixture topology.
+  default arguments, docs or README examples. Tests use their own small fixture topology with
+  invented values. The one exception is a dated recon record, which reports what was observed.
 - **One home for each kind of knowledge:** the portal URL and query parameters, the JSON field
   names, the selector parsing, and the CSV column names are each defined in exactly one place.
 - **The probe reads what the portal advertises.** Rows and pods come from the ROW and POD
@@ -58,8 +61,12 @@ These are binding. They exist so that what the probe finds is written down once 
 
 - **Login** is CILogon with institutional single sign-on. There is no API key. A person must log
   in through a browser window; sessions expire, so ask the user when a login is needed.
-- **Session state** (cookies, browser profile) lives outside the repo and is never committed.
-- **Data** comes from a JSON view of the portal page, one request per row and pod.
+- **Session state** (cookies, browser profile) lives outside the repo, in
+  `~/.local/state/make-realtime-rack-summary-csv/`, and is never committed.
+- **Data** comes from a JSON view of the portal page, one request per row and pod. A position
+  with no rack is `null` in the response.
+- **An expired login is not an error status.** It is a 200 HTML response whose final URL is on
+  the login provider.
 - **Readings are not timestamped** by the portal and can be minutes old. The timestamps this
   program writes are capture times, not measurement times.
 - **Be polite.** Requests are paced and limited to what is needed. Rate limits are unknown.
