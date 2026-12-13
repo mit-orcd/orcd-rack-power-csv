@@ -1,0 +1,63 @@
+"""Shared test helpers. Every row, pod and rack value used in tests is invented."""
+
+from __future__ import annotations
+
+import copy
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+
+from rack_power_csv.settings import Settings, load_settings
+
+REPO = Path(__file__).resolve().parents[1]
+SOURCE = REPO / "src" / "rack_power_csv"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+VALID_SETTINGS: dict[str, dict[str, object]] = {
+    "portal": {
+        "base_url": "https://portal.example.test/energy/pod/",
+        "request_pause_seconds": 0.5,
+        "request_timeout_seconds": 10,
+        "max_attempts": 3,
+        "retry_backoff_seconds": 2,
+    },
+    "auth": {"state_dir": "state", "login_timeout_seconds": 60},
+    "paths": {"topology_file": "topology.json", "output_root": "../data"},
+}
+
+
+def to_toml(tables: dict[str, dict[str, object]]) -> str:
+    lines: list[str] = []
+    for table, body in tables.items():
+        lines.append(f"[{table}]")
+        for key, value in body.items():
+            rendered = f'"{value}"' if isinstance(value, str) else str(value).lower()
+            lines.append(f"{key} = {rendered}")
+    return "\n".join(lines) + "\n"
+
+
+@pytest.fixture
+def settings_tables() -> dict[str, dict[str, object]]:
+    return copy.deepcopy(VALID_SETTINGS)
+
+
+@pytest.fixture
+def write_settings(tmp_path: Path):
+    def write(tables: dict[str, dict[str, object]]) -> Path:
+        path = tmp_path / "config" / "settings.toml"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(to_toml(tables))
+        return path
+
+    return write
+
+
+@pytest.fixture
+def settings(write_settings, settings_tables) -> Settings:
+    return load_settings(write_settings(settings_tables))
+
+
+@pytest.fixture
+def fixed_time() -> datetime:
+    return datetime(2026, 12, 13, 14, 25, 1, tzinfo=UTC)

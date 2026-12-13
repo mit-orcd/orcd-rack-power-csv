@@ -1,7 +1,7 @@
 # Plan 02: version 1, probe and collect
 
 - **Written:** 2026-12-13
-- **Status:** proposed; no code is written until this plan is approved
+- **Status:** approved 2026-12-13; implementation in progress
 - **Builds on:** [plan 01](20261213-01-bootstrap-and-plan-v1.md) and the
   [portal recon of 2026-12-13](../portal-recon-20261213.md)
 

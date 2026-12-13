@@ -1,0 +1,19 @@
+# How the program behaves. This file is the only place these values are written.
+# Every key is required; unknown keys are rejected. It holds no rows, pods or racks:
+# those are discovered by `rack-power-csv probe` and written to the topology file.
+# Relative paths are resolved against the directory that holds this file.
+
+[portal]
+base_url = "https://portal.mghpcc.org/energy/pod/"
+request_pause_seconds = 1.0
+request_timeout_seconds = 30
+max_attempts = 3
+retry_backoff_seconds = 5
+
+[auth]
+state_dir = "~/.local/state/make-realtime-rack-summary-csv"
+login_timeout_seconds = 300
+
+[paths]
+topology_file = "topology.json"
+output_root = "../data"
