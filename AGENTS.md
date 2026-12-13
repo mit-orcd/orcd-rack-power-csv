@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Entry point for any agent or human working in this repository. Read this first. Update it in
-the same commit as any change it describes, and keep it under about 110 lines by moving detail
-into the documents it points at.
+the same commit as any change it describes. Keep it under 120 lines (a test enforces this) by
+moving detail into the documents it points at.
 
 ## 1. Purpose and state
 
@@ -10,33 +10,46 @@ Produce CSV files of current power use for every rack shown under
 `https://portal.mghpcc.org/energy/pod/`, plus a summary by pod, by row and in total, in
 timestamped directories suitable for later time series work.
 
-**State:** version 1 is implemented (plan 02) and verified against the live portal. Not in the
-repo: plotting, scheduling, and the sibling projects in the parent directory.
+**State:** version 1 is implemented (plan 02) and verified against the live portal; documents,
+history and evals are in place (plan 03). Scheduling and plotting are not built; candidate
+next phases are in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## 2. Navigation map
 
 | Want | Read |
 |---|---|
-| Install, usage, output columns, caveats | [`README.md`](README.md) |
-| Index of plans and their status | [`docs/plans/README.md`](docs/plans/README.md) |
-| The version 1 design and what changed while building it | [`docs/plans/20261213-02-v1-probe-and-collect.md`](docs/plans/20261213-02-v1-probe-and-collect.md) |
-| What the live portal returns (markup, JSON shape, timings) | [`docs/portal-recon-20261213.md`](docs/portal-recon-20261213.md) |
+| Overview and quick start | [`README.md`](README.md) |
+| How to do a task, as a user or a developer | [`docs/howto/`](docs/howto/README.md) |
+| How to begin a new phase of work, step by step | [`docs/howto/dev-start-a-phase.md`](docs/howto/dev-start-a-phase.md) |
+| Recipes: add a setting, column, command or file; respond to a portal change | [`docs/howto/dev-extend.md`](docs/howto/dev-extend.md) |
+| Commands, exit codes, settings, files, columns | [`docs/reference.md`](docs/reference.md) |
+| How it works, and the promises later work must keep | [`docs/design.md`](docs/design.md) |
+| Tests, rule tests, live evals, and what each guards | [`docs/testing.md`](docs/testing.md) |
+| The user's prompts, the decisions and their reasons, the lessons | [`docs/history/`](docs/history/README.md) |
+| Plans and their status | [`docs/plans/README.md`](docs/plans/README.md) |
+| What the live portal returns | [`docs/portal-recon-20261213.md`](docs/portal-recon-20261213.md) |
 | Markdown and diagram rules | [`agent-rules/`](agent-rules/) |
 
 ## 3. Workflow rules
 
 - **Plan before code.** Write a plan in `docs/plans/`, list it in the index, and get the user's
-  approval before starting the work. Naming and status rules are in the index file.
-- **Keep the documents true.** A commit that changes behaviour, layout or status also updates
-  this file, `README.md` and the plan index where they describe it.
+  approval before starting the work.
 - **Gates.** Before every commit all three must pass:
   `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`
-- **Commits** are local only; nothing is pushed unless the user asks. Work on a branch, not on
-  `main`. Subjects are imperative and capitalised, with no trailing period.
+- **Evals.** After changing how the portal is read or how a run is written, and before calling
+  a phase done, run `uv run pytest evals`. It needs a valid login.
+- **Commit each milestone before starting the next.** Commits are local; nothing is pushed
+  unless the user asks. Work on a branch, not on `main`.
+- **Keep the documents true.** A commit that changes behaviour also updates whichever of this
+  file, `README.md`, and the documents under `docs/` describe it. Run every command you put in
+  a guide.
+- **Keep the history.** At the end of a phase, record the user's prompts word for word, the
+  decisions, and the lessons in `docs/history/`, and write the plan's outcome section.
 - **Do not modify anything outside this directory.** The sibling projects are read-only
   references. Do not use or disturb their saved portal sessions.
 - **Live commands need the user's login.** `auth login` opens a browser for a person. Ask the
-  user when a login is needed; never try to automate it.
+  user when a login is needed, say a window is about to open, and never try to automate it.
+- **Be sparing with the portal.** Paced, minimal requests, and only for what it advertises.
 
 ## 4. Configuration rules
 
@@ -51,9 +64,9 @@ These are binding. They exist so that what the probe finds is written down once 
   or writes the topology file. `cli.py` loads them once and passes the objects down. Nothing
   reads config at import time.
 - **No probed value in source.** No row, pod, rack name or rack count in code, default
-  arguments, the settings file, or usage examples in docs. Rows and pods are opaque text taken
-  verbatim from the portal; rack names are never parsed. Tests use invented values. The one
-  exception is the dated recon record, which reports what was observed.
+  arguments, the settings file, or examples in guides. Rows and pods are opaque text taken
+  verbatim from the portal; rack names are never parsed. Tests and guides use invented values.
+  Only plans, the recon record and the history report what was actually observed.
 - **The probe reads what the portal advertises.** Rows and pods come from the ROW and POD
   selectors on the portal page. The probe never guesses or scans beyond them.
 
@@ -81,28 +94,26 @@ All under `src/rack_power_csv/`. Each kind of knowledge has exactly one home.
 | `portal/session.py` | The saved login and browser; the only importer of Playwright |
 | `portal/errors.py` | Error types |
 
-Logic modules take what they need as parameters (settings, topology, a client, a clock) and do
-no file or network access of their own, which is why the tests need no login. Tests use the
-fake portal and builders in `tests/builders.py`.
+Outside `src/`: `tests/` (offline tests; fake portal and builders in `tests/builders.py`),
+`evals/` (live checks, and `run_checks.py`, which states the output contract independently),
+and `tools/capture.py` (saves raw portal responses for study).
 
 ## 6. Things to know about the portal
 
 - **Login** is CILogon with institutional single sign-on. There is no API key.
-- **Session state** (cookies, browser profile) lives outside the repo, in the state directory
-  named in the settings file, and is never committed. Only one command can use it at a time.
+- **Session state** lives outside the repo, in the state directory named in the settings file,
+  and is never committed. Only one command can use it at a time.
 - **An expired login is not an error status.** It is a 200 HTML response whose final URL is
   off the portal. The client detects it from the final URL.
 - **Data** comes from a JSON view of the portal page, one request per row and pod. A position
-  with no rack is `null` in the response; a pair with no racks at all parses as empty.
+  with no rack is `null`; a pair with no racks parses as empty.
 - **Readings are not timestamped** by the portal and can be minutes old. Many racks report
   exactly 0 W; that is a real reading, not a missing one.
-- **Be polite.** Requests are paced and limited to what is needed. Rate limits are unknown.
 
 ## 7. Markdown rules at a glance
 
-All markdown in this repo follows `agent-rules/RULES_FOR_MDR_MARKDOWN.md`: tilde fences only, no
-language hints on fences except `mermaid`, no horizontal rules, prose between fences, and
-4-space indented blocks for file trees, shell commands, JSON and CSV. The two files in
-`agent-rules/` are imported verbatim and are themselves exempt.
+All markdown follows `agent-rules/RULES_FOR_MDR_MARKDOWN.md`: tilde fences only, no language
+hints except `mermaid`, no horizontal rules, prose between fences, and 4-space indented blocks
+for shell, JSON, CSV and file trees. `tests/test_docs.py` checks these and that links resolve.
 
 Last updated: 2026-12-13
