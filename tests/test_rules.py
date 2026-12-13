@@ -13,6 +13,7 @@ from pathlib import Path
 from conftest import REPO, SOURCE
 
 from rack_power_csv import schema
+from rack_power_csv.portal import protocol
 from rack_power_csv.settings import load_settings
 
 RACK_NAME_SHAPE = re.compile(r"R\d+-P[A-Za-z]+-C\d+")
@@ -34,18 +35,22 @@ def string_literals(path: Path) -> set[str]:
 
 
 def imported_modules(path: Path) -> set[str]:
+    """Every module ``path`` imports, as full dotted names."""
     modules: set[str] = set()
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Import):
-            modules.update(alias.name.split(".")[0] for alias in node.names)
+            modules.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
-            modules.add(node.module.split(".")[0])
+            modules.add(node.module)
     return modules
 
 
 def files_importing(module: str) -> set[str]:
+    """Source files that import ``module`` or anything inside it."""
     return {
-        str(path.relative_to(SOURCE)) for path in source_files() if module in imported_modules(path)
+        str(path.relative_to(SOURCE))
+        for path in source_files()
+        if any(name == module or name.startswith(module + ".") for name in imported_modules(path))
     }
 
 
@@ -82,3 +87,19 @@ def test_only_the_session_module_imports_playwright():
 
 def test_topology_file_fields_are_written_only_in_the_topology_module():
     assert files_containing_literal({"schema_version", "generated_at_utc"}) == {"topology.py"}
+
+
+def test_only_the_command_line_opens_the_browser_session():
+    assert files_importing("rack_power_csv.portal.session") == {"cli.py"}
+
+
+def test_url_parameter_names_are_written_only_in_the_protocol_module():
+    names = {protocol.ROW_PARAM, protocol.POD_PARAM}
+
+    assert files_containing_literal(names) == {"portal/protocol.py"}
+
+
+def test_response_field_names_are_written_only_in_the_parser():
+    assert files_containing_literal({"cabinet", "bus_side_idx", "active_power"}) == {
+        "portal/parser.py"
+    }

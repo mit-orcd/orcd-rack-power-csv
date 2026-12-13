@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import pytest
-from builders import page_html
+from builders import LOGIN_URL, make_topology, page_html
 
 from rack_power_csv.cli import ExitCode, main
+from rack_power_csv.model import PodKey
+from rack_power_csv.portal import protocol
+from rack_power_csv.topology import save_topology
 
 
 class TestUsage:
@@ -47,3 +50,45 @@ class TestAuthStatus:
 
         assert code == ExitCode.PORTAL_FAILED
         assert "after 3 attempt(s)" in err
+
+
+class TestBrowserVisibility:
+    def test_auth_login_opens_a_visible_browser_on_the_portal_page(self, run_cli, portal, settings):
+        portal.serve_page(page_html(["91"], ["X"]))
+
+        code, out, err = run_cli("auth", "login")
+        (login,) = run_cli.session.logins
+
+        assert code == ExitCode.OK
+        assert run_cli.session.opened_visible == [True]
+        assert login["url"] == protocol.page_url(settings.portal.base_url)
+        assert login["timeout_seconds"] == settings.auth.login_timeout_seconds
+        assert login["arrived"](protocol.page_url(settings.portal.base_url))
+        assert not login["arrived"](LOGIN_URL)
+        assert "Logged in" in out
+        assert "browser window" in err
+
+    def test_a_login_that_does_not_take_is_reported(self, run_cli, portal):
+        portal.serve_page(portal.login_detour())
+
+        code, _, _ = run_cli("auth", "login")
+
+        assert code == ExitCode.LOGIN_REQUIRED
+
+    @pytest.mark.parametrize(
+        "argv", [["auth", "status"], ["probe"], ["probe", "--dry-run"], ["collect"]]
+    )
+    def test_no_other_command_ever_opens_a_visible_browser(self, run_cli, portal, settings, argv):
+        portal.serve_site(["91"], ["X"], {PodKey("91", "X"): ["rack-1"]})
+        save_topology(
+            make_topology(
+                ["91"], ["X"], {PodKey("91", "X"): ["rack-1"]}, base_url=settings.portal.base_url
+            ),
+            settings.paths.topology_file,
+        )
+
+        code, _, _ = run_cli(*argv)
+
+        assert code == ExitCode.OK
+        assert run_cli.session.opened_visible == [False]
+        assert run_cli.session.logins == []

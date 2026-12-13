@@ -5,6 +5,7 @@ import json
 
 import pytest
 from builders import make_topology, pod_payload, rack_entry
+from run_checks import check_run
 
 from rack_power_csv import output, schema
 from rack_power_csv.cli import ExitCode
@@ -163,6 +164,7 @@ class TestCollectCommand:
         assert len(record["pods"]) == 3
         assert record["settings"]["portal"]["base_url"] == settings.portal.base_url
         assert len({line["run_at_utc"] for line in (*racks, *summary)}) == 1
+        assert check_run(directory) == []
 
     def test_without_a_topology_says_to_probe(self, run_cli, healthy, settings):
         code, _, err = run_cli("collect")
@@ -204,6 +206,7 @@ class TestCollectCommand:
 
         assert code == ExitCode.INCOMPLETE
         assert "Not read: row 91 pod X" in out
+        assert check_run(directory) == []
         assert "Total: 0.450 kW from 3 of 6 racks" in out
         assert (total["racks_expected"], total["racks_reported"], total["complete"]) == (
             "6",
@@ -241,6 +244,7 @@ class TestCollectCommand:
 
         assert code == ExitCode.OK
         assert "1 racks differ from the topology" in out
+        assert check_run(directory) == []
         assert "run: rack-power-csv probe" in out
         assert (total["racks_unexpected"], total["complete"], total["power_w"]) == (
             "1",

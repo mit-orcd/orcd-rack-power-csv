@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from builders import FakePortal
+from builders import FakePortal, to_toml
 
 from rack_power_csv.cli import main
 from rack_power_csv.portal.client import PortalClient
@@ -29,16 +29,6 @@ VALID_SETTINGS: dict[str, dict[str, object]] = {
     "auth": {"state_dir": "state", "login_timeout_seconds": 60},
     "paths": {"topology_file": "topology.json", "output_root": "../data"},
 }
-
-
-def to_toml(tables: dict[str, dict[str, object]]) -> str:
-    lines: list[str] = []
-    for table, body in tables.items():
-        lines.append(f"[{table}]")
-        for key, value in body.items():
-            rendered = f'"{value}"' if isinstance(value, str) else str(value).lower()
-            lines.append(f"{key} = {rendered}")
-    return "\n".join(lines) + "\n"
 
 
 @pytest.fixture
@@ -84,18 +74,38 @@ def client(portal, settings, sleeps, fixed_time) -> PortalClient:
     )
 
 
+class FakeSession:
+    """Stands in for the browser session: records how it was opened and any login."""
+
+    def __init__(self) -> None:
+        self.opened_visible: list[bool] = []
+        self.logins: list[dict] = []
+
+    def login(self, url: str, *, arrived, timeout_seconds: float) -> None:
+        self.logins.append({"url": url, "arrived": arrived, "timeout_seconds": timeout_seconds})
+
+
 @pytest.fixture
-def run_cli(client, settings, write_settings, settings_tables, capsys):
-    """Run the command line against the fake portal. Returns (exit code, stdout, stderr)."""
+def run_cli(portal, settings, sleeps, write_settings, settings_tables, capsys):
+    """Run the command line against the fake portal. Returns (exit code, stdout, stderr).
+
+    The client here keeps real time, as the command line does, so that the
+    times in a written run are consistent with each other.
+    """
     settings_path = write_settings(settings_tables)
+    client = PortalClient(portal, settings.portal, sleep=sleeps.append, timer=lambda: 0.0)
+
+    session = FakeSession()
 
     @contextmanager
     def fake_connect(settings, *, visible=False):
-        yield client, None
+        session.opened_visible.append(visible)
+        yield client, session
 
     def run(*argv: str) -> tuple[int, str, str]:
         code = main(["--settings", str(settings_path), *argv], connect=fake_connect)
         captured = capsys.readouterr()
         return code, captured.out, captured.err
 
+    run.session = session
     return run

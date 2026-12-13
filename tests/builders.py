@@ -19,6 +19,16 @@ from rack_power_csv.topology import PodTopology, Topology
 LOGIN_URL = "https://login.example.test/authorize"
 
 
+def to_toml(tables: dict[str, dict[str, object]]) -> str:
+    lines: list[str] = []
+    for table, body in tables.items():
+        lines.append(f"[{table}]")
+        for key, value in body.items():
+            rendered = f'"{value}"' if isinstance(value, str) else str(value).lower()
+            lines.append(f"{key} = {rendered}")
+    return "\n".join(lines) + "\n"
+
+
 def rack_entry(
     name: str,
     *,

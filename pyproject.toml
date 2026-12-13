@@ -27,6 +27,7 @@ packages = ["src/rack_power_csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests", "evals"]
 addopts = "-q"
 
 [tool.ruff]
