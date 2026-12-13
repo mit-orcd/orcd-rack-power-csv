@@ -1,0 +1,20 @@
+# Collected output and raw portal captures: never committed
+data/
+recon/
+
+# Session state must live outside the repo; ignore the usual names in case one lands here
+auth.json
+.browser_data/
+*.cookies
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
