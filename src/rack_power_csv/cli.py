@@ -23,7 +23,17 @@ from rack_power_csv.portal import protocol
 from rack_power_csv.portal.client import PortalClient
 from rack_power_csv.portal.errors import LoginRequired, PortalError, SessionStateError
 from rack_power_csv.portal.session import BrowserSession
+from rack_power_csv.probe import run_probe
 from rack_power_csv.settings import Settings, SettingsError, load_settings
+from rack_power_csv.timestamps import iso_utc, utc_now
+from rack_power_csv.topology import (
+    Topology,
+    TopologyError,
+    TopologyNotFound,
+    describe_changes,
+    load_topology,
+    save_topology,
+)
 
 SETTINGS_ENVIRONMENT_VARIABLE = "RACK_POWER_CSV_SETTINGS"
 DEFAULT_SETTINGS_FILE = Path("config") / "settings.toml"
@@ -80,6 +90,37 @@ def auth_status(settings: Settings, args: argparse.Namespace, connect: Connect) 
     return ExitCode.OK
 
 
+def probe(settings: Settings, args: argparse.Namespace, connect: Connect) -> ExitCode:
+    path = settings.paths.topology_file
+    previous = _previous_topology(path)
+    with connect(settings) as (client, _):
+        found = run_probe(client, generator=PROGRAM, clock=utc_now, report=progress)
+
+    changes = describe_changes(previous, found)
+    if not changes:
+        print(f"No changes since the probe of {iso_utc(previous.generated_at)}; {path} kept as is.")
+        return ExitCode.OK
+    print("Changes:")
+    for change in changes:
+        print(f"  {change}")
+    if args.dry_run:
+        print("Dry run: nothing written.")
+    else:
+        save_topology(found, path)
+        print(f"Wrote {path}")
+    return ExitCode.OK
+
+
+def _previous_topology(path: Path) -> Topology | None:
+    try:
+        return load_topology(path)
+    except TopologyNotFound:
+        return None
+    except TopologyError as exc:
+        progress(f"Ignoring the existing topology file: {exc}")
+        return None
+
+
 class _Parser(argparse.ArgumentParser):
     """Exits with the usage code, leaving argparse's default of 2 for login required."""
 
@@ -103,6 +144,11 @@ def build_parser() -> argparse.ArgumentParser:
     actions = auth.add_subparsers(dest="action", required=True, parser_class=_Parser)
     _add(actions, "login", auth_login, "log in through a browser window and save the session")
     _add(actions, "status", auth_status, "check whether the saved session is still valid")
+
+    probing = _add(commands, "probe", probe, "record which rows, pods and racks the portal has")
+    probing.add_argument(
+        "--dry-run", action="store_true", help="show what changed without writing the file"
+    )
     return parser
 
 
@@ -124,7 +170,7 @@ def main(argv: list[str] | None = None, *, connect: Connect = connect) -> int:
     except PortalError as exc:
         progress(f"Could not read the portal after {exc.attempts} attempt(s): {exc}")
         return int(ExitCode.PORTAL_FAILED)
-    except (SettingsError, SessionStateError) as exc:
+    except (SettingsError, TopologyError, SessionStateError) as exc:
         progress(f"Error: {exc}")
         return int(ExitCode.USAGE)
 

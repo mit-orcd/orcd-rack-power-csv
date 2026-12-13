@@ -77,4 +77,8 @@ def test_only_the_settings_module_reads_toml():
 
 
 def test_only_the_session_module_imports_playwright():
-    assert files_importing("playwright") <= {"portal/session.py"}
+    assert files_importing("playwright") == {"portal/session.py"}
+
+
+def test_topology_file_fields_are_written_only_in_the_topology_module():
+    assert files_containing_literal({"schema_version", "generated_at_utc"}) == {"topology.py"}

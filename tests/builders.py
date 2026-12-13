@@ -7,11 +7,14 @@ docs/portal-recon-20261213.md). All rows, pods and rack names are invented.
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
 
 from rack_power_csv.model import PodKey
 from rack_power_csv.portal import protocol
 from rack_power_csv.portal.client import FetchResponse
+from rack_power_csv.portal.selectors import Advertised
+from rack_power_csv.topology import PodTopology, Topology
 
 LOGIN_URL = "https://login.example.test/authorize"
 
@@ -112,3 +115,38 @@ class FakePortal:
 
     def url_for(self, pod: PodKey) -> str:
         return protocol.pod_json_url(self.base_url, pod)
+
+    def serve_site(
+        self,
+        rows: Sequence[str],
+        pods: Sequence[str],
+        racks: Mapping[PodKey, Sequence[str]],
+    ) -> None:
+        """Serve the page and every advertised pair; pairs not in ``racks`` are empty."""
+        self.serve_page(page_html(rows, pods))
+        for row in rows:
+            for pod in pods:
+                key = PodKey(row, pod)
+                names = racks.get(key, ())
+                self.serve_pod(key, pod_payload(*[rack_entry(name) for name in names], None))
+
+
+def make_topology(
+    rows: Sequence[str],
+    pods: Sequence[str],
+    racks: Mapping[PodKey, Sequence[str]],
+    *,
+    base_url: str = "https://portal.example.test/energy/pod/",
+    generated_at: datetime = datetime(2026, 12, 1, 8, 0, 0, tzinfo=UTC),
+) -> Topology:
+    return Topology(
+        generated_at=generated_at,
+        generator="test",
+        base_url=base_url,
+        advertised=Advertised(tuple(rows), tuple(pods)),
+        pods=tuple(
+            PodTopology(PodKey(row, pod), tuple(racks.get(PodKey(row, pod), ())))
+            for row in rows
+            for pod in pods
+        ),
+    )

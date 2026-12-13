@@ -1,28 +1,9 @@
 from __future__ import annotations
 
-from contextlib import contextmanager
-
 import pytest
 from builders import page_html
 
 from rack_power_csv.cli import ExitCode, main
-
-
-@pytest.fixture
-def run_cli(client, write_settings, settings_tables, capsys):
-    """Run the command line against the fake portal. Returns (exit code, stdout, stderr)."""
-    settings_path = write_settings(settings_tables)
-
-    @contextmanager
-    def fake_connect(settings, *, visible=False):
-        yield client, None
-
-    def run(*argv: str) -> tuple[int, str, str]:
-        code = main(["--settings", str(settings_path), *argv], connect=fake_connect)
-        captured = capsys.readouterr()
-        return code, captured.out, captured.err
-
-    return run
 
 
 class TestUsage:
