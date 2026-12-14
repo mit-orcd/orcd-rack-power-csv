@@ -66,7 +66,7 @@ def connect(
     settings: Settings, *, visible: bool = False
 ) -> Iterator[tuple[PortalClient, BrowserSession]]:
     """Open the saved browser session and a portal client that uses it."""
-    with BrowserSession(settings.auth, visible=visible) as session:
+    with BrowserSession(settings.auth, settings.portal.base_url, visible=visible) as session:
         request_get = session.request_get(settings.portal.request_timeout_seconds)
         yield PortalClient(request_get, settings.portal), session
 
@@ -77,7 +77,7 @@ def progress(message: str) -> None:
 
 def auth_login(settings: Settings, args: argparse.Namespace, connect: Connect) -> ExitCode:
     base_url = settings.portal.base_url
-    with connect(settings, visible=True) as (client, session):
+    with connect(settings, visible=True) as (_, session):
         progress(
             f"Opening {protocol.redacted(base_url)} in a browser window. Complete the login "
             f"there within {settings.auth.login_timeout_seconds:.0f} seconds; "
@@ -88,6 +88,9 @@ def auth_login(settings: Settings, args: argparse.Namespace, connect: Connect) -
             arrived=lambda url: protocol.is_portal_page(url, base_url),
             timeout_seconds=settings.auth.login_timeout_seconds,
         )
+    # The login browser still holds every cookie from the sign-in. Check from a fresh
+    # session, which has only what was saved, that what was saved is enough.
+    with connect(settings) as (client, _):
         client.check_session()
     print(f"Logged in. Session saved in {settings.auth.state_dir}")
     return ExitCode.OK

@@ -16,10 +16,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from rack_power_csv.cli import default_settings_file
+from rack_power_csv.cli import connect, default_settings_file
 from rack_power_csv.model import PodKey
 from rack_power_csv.portal import protocol
-from rack_power_csv.portal.session import BrowserSession
 from rack_power_csv.settings import load_settings
 
 REPO = Path(__file__).resolve().parents[1]
@@ -42,7 +41,7 @@ def main(arguments: list[str]) -> int:
     else:
         url, name = protocol.page_url(base_url), "page.html"
 
-    with BrowserSession(settings.auth) as session:
+    with connect(settings) as (_, session):
         response = session.request_get(settings.portal.request_timeout_seconds)(url)
 
     CAPTURES.mkdir(parents=True, exist_ok=True)

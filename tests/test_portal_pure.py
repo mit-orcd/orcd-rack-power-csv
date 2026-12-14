@@ -49,6 +49,42 @@ class TestProtocol:
         )
 
 
+class TestSessionCookies:
+    """Which cookies the portal needs. Everything else a login leaves must be refused."""
+
+    HOST = urlsplit(BASE).hostname
+
+    @pytest.mark.parametrize("name", protocol.SESSION_COOKIES)
+    def test_a_session_cookie_for_the_portal_host_is_needed(self, name):
+        assert protocol.is_session_cookie({"name": name, "domain": self.HOST}, BASE)
+        assert protocol.is_session_cookie({"name": name, "domain": "." + self.HOST.upper()}, BASE)
+
+    @pytest.mark.parametrize(
+        "domain",
+        [
+            "login.example.test",
+            "example.test",
+            ".example.test",
+            "test",
+            "evil-portal.example.test",
+            "portal.example.test.evil.test",
+            "",
+            None,
+        ],
+    )
+    def test_a_cookie_for_any_other_site_is_not(self, domain):
+        cookie = {"name": protocol.SESSION_COOKIES[0], "domain": domain}
+
+        assert not protocol.is_session_cookie(cookie, BASE)
+
+    @pytest.mark.parametrize("name", ["csrftoken", "tracking", "", None])
+    def test_another_cookie_of_the_portal_is_not(self, name):
+        assert not protocol.is_session_cookie({"name": name, "domain": self.HOST}, BASE)
+
+    def test_a_cookie_with_no_name_or_site_is_not(self):
+        assert not protocol.is_session_cookie({}, BASE)
+
+
 class TestSelectors:
     def test_reads_rows_and_pods_from_a_page_shaped_like_the_portals(self):
         advertised = parse_advertised((FIXTURES / "portal_page.html").read_text())

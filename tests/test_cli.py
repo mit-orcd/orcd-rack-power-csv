@@ -78,13 +78,23 @@ class TestBrowserVisibility:
         (login,) = run_cli.session.logins
 
         assert code == ExitCode.OK
-        assert run_cli.session.opened_visible == [True]
+        assert run_cli.session.opened_visible == [True, False]
         assert login["url"] == protocol.page_url(settings.portal.base_url)
         assert login["timeout_seconds"] == settings.auth.login_timeout_seconds
         assert login["arrived"](protocol.page_url(settings.portal.base_url))
         assert not login["arrived"](LOGIN_URL)
         assert "Logged in" in out
         assert "browser window" in err
+
+    def test_auth_login_checks_the_saved_login_from_a_fresh_session(self, run_cli, portal):
+        """The login browser holds every sign-in cookie, so it cannot show the saved file works."""
+        portal.serve_page(page_html(["91"], ["X"]))
+
+        run_cli("auth", "login")
+
+        login_session, checking_session = run_cli.session.opened_visible
+        assert login_session and not checking_session
+        assert len(portal.requests) == 1
 
     def test_a_login_that_does_not_take_is_reported(self, run_cli, portal):
         portal.serve_page(portal.login_detour())

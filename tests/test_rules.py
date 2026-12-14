@@ -123,6 +123,10 @@ def test_url_parameter_names_are_written_only_in_the_protocol_module():
     assert files_containing_literal(names) == {"portal/protocol.py"}
 
 
+def test_session_cookie_names_are_written_only_in_the_protocol_module():
+    assert files_containing_literal(set(protocol.SESSION_COOKIES)) == {"portal/protocol.py"}
+
+
 def test_response_field_names_are_written_only_in_the_parser():
     assert files_containing_literal({"cabinet", "bus_side_idx", "active_power"}) == {
         "portal/parser.py"
