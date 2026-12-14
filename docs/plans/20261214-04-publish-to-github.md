@@ -1,8 +1,8 @@
 # Plan 04: publish the repo as mit-orcd/orcd-rack-power-csv
 
 - **Written:** 2026-12-14
-- **Status:** approved 2026-12-14; steps 1 to 6 implemented 2026-12-14. Step 7, making the
-  repo public, waits for the user. See section 6
+- **Status:** approved 2026-12-14; implemented 2026-12-14. The repo was made public that day;
+  see sections 6 to 8
 - **Builds on:** [plan 03](20261213-03-docs-history-and-evals.md), which left the repo with no
   remote and its branches unmerged
 
@@ -232,3 +232,25 @@ it. A rule test fails if the directory the shipped settings name is not ignored,
 holds login cookies. Your existing login was moved there from your home directory and still
 works. Earlier commits of the settings file still show the old path; it is not sensitive and
 the history was not rewritten for it.
+
+## 8. Made public
+
+After [plan 05](20261214-05-minimal-session-state.md) had cut the saved login down, you asked
+for the repo to be made public. Step 7 was carried out, with one change.
+
+**A fresh repo was published, not the first private copy.** Before changing the visibility I
+checked what a visitor could reach. The first copy still served the commit that the forced
+push in section 7 had replaced, and its activity log listed that commit's id, so making it
+public would have published the rack name that rewrite removed. You chose a fresh repo:
+
+- the first copy was renamed aside and stays private, for you to delete
+- a new repo was created under the same name and `main` was pushed to it once
+- a fresh clone passed the checks in section 4: no topology file, no saved login, none of the
+  scrubbed strings and no credential shapes anywhere in its history; 307 tests pass
+- it was then made public, and the replaced commits were confirmed absent from it
+
+Secret scanning and push protection are on, with no alerts, and topics are set. The license
+is detected as MIT.
+
+**Left for you:** delete the private first copy, and delete the local backup of the original
+history in `.git/` when it is no longer wanted.

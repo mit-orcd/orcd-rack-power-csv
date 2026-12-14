@@ -11,8 +11,8 @@ Produce CSV files of current power use for every rack shown under
 timestamped directories suitable for later time series work.
 
 **State:** version 1 is implemented (plan 02), verified against the live portal, documented
-(plan 03), and has its remote at `mit-orcd/orcd-rack-power-csv` (plan 04). Scheduling and
-plotting are not built; candidate next phases are in [`docs/roadmap.md`](docs/roadmap.md).
+(plan 03), and public at `github.com/mit-orcd/orcd-rack-power-csv` (plans 04 and 05). Scheduling
+and plotting are not built; candidate next phases are in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## 2. Navigation map
 
@@ -38,7 +38,7 @@ plotting are not built; candidate next phases are in [`docs/roadmap.md`](docs/ro
   `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`
 - **Evals.** After changing how the portal is read or how a run is written, and before calling
   a phase done, run `uv run pytest evals`. It needs a valid login.
-- **Commit each milestone before starting the next.** Commits are local; nothing is pushed
+- **Commit each milestone before starting the next.** The repo is public: nothing is pushed
   unless the user asks. Work on a branch, not on `main`.
 - **Keep the documents true.** A commit that changes behaviour also updates whichever of this
   file, `README.md`, and the documents under `docs/` describe it. Run every command you put in

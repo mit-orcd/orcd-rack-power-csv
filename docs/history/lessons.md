@@ -125,6 +125,12 @@ These came from the user's own words and apply to all future work here.
   to restore if the sign-in failed.
 - **Check a login from outside the browser that made it.** The login browser holds every
   cookie from the sign-in, so a check made inside it says nothing about what was saved.
+- **A forced push does not remove what was pushed before.** The hosting service went on
+  serving the commits that were pushed away, and its activity log listed their ids. Making
+  that repo public would have published them. The public repo is a new one that never
+  received them. Rewrite before the first push, or start a fresh remote afterwards.
+- **Look once more just before the step that cannot be undone.** The request was simply to
+  make the repo public. Checking first what a visitor could reach is what found the above.
 - **Keep a plan to its own repo.** A note in the draft plan about a different repository
   puzzled the user and was removed. Raise such things in conversation, not in the plan.
 

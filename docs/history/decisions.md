@@ -103,5 +103,7 @@ What is known about each of the items in section 6 is in [`../roadmap.md`](../ro
 | D-57 | A login is checked from a second, fresh session that has only the saved file | The login browser still holds every sign-in cookie, so a check inside it proves nothing about what was saved | Default, plan 05 |
 | D-58 | `evals/state_checks.py` states for itself what a saved login may hold; a fourth eval applies it to the real state | The same reasoning as D-41: a check that shares the program's definitions cannot notice when they change | Default, plan 05 |
 | D-59 | Every login is a full sign-in; nothing from the identity providers is remembered | The cost of D-55, accepted with the plan | User, by approving plan 05 |
+| D-60 | The repo is public. This ends D-50 | Asked for directly, after the saved login had been cut down | User, prompt 20 |
+| D-61 | The public repo is a fresh one, not the first private copy made public | The first copy had been force-pushed, and GitHub still served the commits pushed away, with their ids listed in the repo's activity log | User, prompt 21 |
 | D-50 | The repo stays private until the user has looked it over | The user's reply when asked whether to make it public | User, prompt 13 |
 | D-49 | Only `main` is pushed; work still happens on a branch per phase | One public line of history; D-04 otherwise stands | Default, plan 04 |

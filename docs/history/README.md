@@ -39,6 +39,7 @@ The commit ids are those of the published history, which was rewritten on 2026-1
 | 17:00 | Documentation | The user asked for documents, history and evals (prompt 7) | Plan 03; branch `docs-and-evals`; 185 program tests, document tests, 3 live evals |
 | 12-14 | Publication | The user asked for a public repo (prompt 9). Audit of files and history; two questions answered (prompt 10); the topology file untracked; history rewritten; repo created private and checked from a fresh clone; the user chose to keep it private for now (prompt 13). Then the portal address in the shipped settings became a placeholder (prompt 14) the last real rack name was removed with a second rewrite (prompt 15), and the saved login moved from the home directory into a git-ignored `state/` in the repo (prompt 16) | Plan 04; `mit-orcd/orcd-rack-power-csv`, private |
 | 12-14 | Saved login | The user asked for a check that the session state holds nothing extraneous (prompt 17). It held 28 cookies, 26 of them for sign-in sites, and a whole browser profile. A trial showed one cookie is enough; the program now saves only that | Plan 05; session recon record; `evals/state_checks.py` |
+| 12-14 | Public | The user asked for the repo to be made public (prompt 20). The first private copy still served the commits that had been force-pushed away, so a fresh repo was created, checked from a fresh clone, and made public (prompt 21) | `github.com/mit-orcd/orcd-rack-power-csv`, public |
 
 ## 2. Repeating the development
 

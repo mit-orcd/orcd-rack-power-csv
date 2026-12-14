@@ -6,7 +6,7 @@ markdown rules.
 
 The work was done by an AI coding agent (Claude Code) working in the parent directory
 `~/projects/power-work-r9/`. Sections 1 to 8 took place on 2026-12-13, and
-sections 9 to 19 on 2026-12-14.
+sections 9 to 21 on 2026-12-14.
 
 ## 1. The opening request
 
@@ -316,3 +316,25 @@ sign-in, and a login lasts as long as the portal's own session cookie.
 The user approved it through the plan approval control, with no text.
 
 **What it led to:** the work recorded in plan 05 and its outcome section.
+
+## 20. Making it public
+
+**Context:** plan 05 was finished and pushed; the repo was still private.
+
+    now make public
+
+**What it led to:** a last look at what a visitor would be able to reach, which found a
+problem (section 21), and then the repo was made public.
+
+## 21. What to do about the commits that had been pushed away
+
+**Context:** before changing the visibility, the agent checked the private repo. The commit
+that the forced push of section 15 had replaced was still being served, it still held the real
+rack name, and the repo's activity log listed its id. The agent stopped and asked: publish a
+fresh repo, publish as it was, or hold off.
+
+    Fresh repo, then public (Recommended)
+
+**What it led to:** the first private copy was set aside under another name, still private. A
+new repo was created under the chosen name, the clean `main` was pushed to it, a fresh clone
+was checked, and it was made public. The commits that were pushed away never reached it.
