@@ -48,7 +48,7 @@ In this order; about twenty minutes in all.
       model.py, schema.py, timestamps.py, files.py    shared building blocks
       portal/                 everything that knows how the portal behaves
     tests/                    offline tests, with a fake portal in builders.py
-    evals/                    live checks and the run checker
+    evals/                    live checks, the run checker and the state checker
     tools/capture.py          saves a raw portal response for study
     docs/
       howto/                  these guides
@@ -61,7 +61,7 @@ In this order; about twenty minutes in all.
       portal-recon-*.md       what the live portal returned, by date
     agent-rules/              markdown and diagram rules
     data/                     runs; not in git
-    state/                    the saved login; not in git
+    state/                    the saved login, one cookie file; not in git
     recon/                    scratch space for portal captures and scripts; not in git
 
 ## 4. How a command flows through the code

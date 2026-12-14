@@ -72,11 +72,11 @@ whether the portal's response differs when `alerts=true` is left off the request
 ## 5. Session expiry warning
 
 **What is known.** An expired login is detected only when a command runs. `auth status` checks
-it with one request. The saved cookies are in the state directory and may carry expiry times,
-which has not been examined.
+it with one request. The saved login is the portal's session cookie, which carries an expiry
+time two weeks after the login. The portal does not re-issue it on ordinary responses.
 
-**A sensible first step.** Look at whether the saved cookies have expiry times that match
-observed behaviour. If they do, `auth status` could report time remaining.
+**A sensible first step.** Find out whether a session really lasts until the cookie's expiry
+time. If it does, `auth status` could report the time remaining.
 
 ## 6. Fetching without a browser
 

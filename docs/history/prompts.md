@@ -6,7 +6,7 @@ markdown rules.
 
 The work was done by an AI coding agent (Claude Code) working in the parent directory
 `~/projects/power-work-r9/`. Sections 1 to 8 took place on 2026-12-13, and
-sections 9 to 16 on 2026-12-14.
+sections 9 to 19 on 2026-12-14.
 
 ## 1. The opening request
 
@@ -281,3 +281,38 @@ cited in this directory are those of the final history.
 **What it led to:** the shipped `auth.state_dir` is `state/` at the repo root, which git
 ignores, and a rule test keeps it ignored. The user's existing login was moved there. This
 reverses the earlier decision that session state lives outside the repo.
+
+## 17. What the saved login holds
+
+**Context:** the saved login had just been moved into the repo directory. The session was in
+plan mode.
+
+    make a plan to check that the session state file does not hold extraneous information. It should only hold on to state strictly needed to access the portal.
+
+**What it led to:** the check was read-only, so the agent made it while planning and reported
+the result with the question in section 18: 28 cookies, of which 2 were the portal's, and a
+whole browser profile. Then plan 05.
+
+**Things to notice in it:** it asks for a check, and states the rule the check serves. The
+check found the rule broken, so the plan had to cover the repair and a way to keep it repaired,
+not only the looking.
+
+## 18. How strict "strictly needed" is
+
+**Context:** of the portal's own two cookies, one looked like the credential and the other
+like a form-protection token that reading does not use. The agent asked whether to keep every
+cookie the portal sets, or only those a trial proves are needed, and recommended the trial.
+
+    Only what a test proves needed (Recommended)
+
+**What it led to:** a trial against the live portal with chosen subsets of cookies. One cookie
+was enough. Its name is written in `portal/protocol.py`, and nowhere else in the program.
+
+## 19. Approval of plan 05
+
+**Context:** plan 05 was presented, with its consequences listed: every login becomes a full
+sign-in, and a login lasts as long as the portal's own session cookie.
+
+The user approved it through the plan approval control, with no text.
+
+**What it led to:** the work recorded in plan 05 and its outcome section.

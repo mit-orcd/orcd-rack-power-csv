@@ -112,6 +112,15 @@ These came from the user's own words and apply to all future work here.
   address with a placeholder was one line. Keeping the program, the evals and the capture
   tool working took a git-ignored local copy, one function that says which settings file is
   in use, and two rule tests. Ask where the real value will live before removing it.
+- **"Save the session" saved the whole sign-in.** Saving every cookie in the browser, and
+  keeping a browser profile, was the proven route copied from the earlier project. It also
+  kept the institution's sign-on sessions, second-factor device tokens and the history of
+  the login. When something is saved for later, ask what is in it, not only whether it works.
+- **Find the minimum by trial, not by guess.** Six paced requests with chosen subsets of
+  cookies showed that one cookie is enough, that the portal does not re-issue it, and that
+  no profile is needed. The record is `docs/portal-recon-20261214-session-state.md`.
+- **Check a login from outside the browser that made it.** The login browser holds every
+  cookie from the sign-in, so a check made inside it says nothing about what was saved.
 - **Keep a plan to its own repo.** A note in the draft plan about a different repository
   puzzled the user and was removed. Raise such things in conversation, not in the plan.
 
@@ -133,7 +142,9 @@ These came from the user's own words and apply to all future work here.
 
 - **How long a login lasts.** On 2026-12-13 a session made at about 14:14 UTC was still valid
   at 17:06 UTC. The earlier project saw about nine days with continuous polling but never
-  measured it. Nothing is known about a session that is used rarely.
+  measured it. Nothing is known about a session that is used rarely. On 2026-12-14 the saved
+  session cookie was found to carry an expiry two weeks after the login; whether the portal
+  ends a session sooner is still not known.
 - **The portal's rate limits.** One paced pass every few minutes has caused no trouble. Nothing
   faster has been tried.
 - **Whether the response differs without `alerts=true`.** The program asks for it because the

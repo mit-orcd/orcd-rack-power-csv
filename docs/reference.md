@@ -46,7 +46,19 @@ Progress messages go to standard error. Results go to standard output.
 | `config/settings.local.toml` | Your copy of the settings, with the real portal address; chosen with `RACK_POWER_CSV_SETTINGS` | No; it is git-ignored |
 | `config/topology.json` | Which rows, pods and racks exist; written only by `probe` | No; it is git-ignored and local to each machine |
 | `data/` | The runs | No |
-| `state/` (the state directory; see `auth.state_dir`) | The saved login: a `browser/` profile and `cookies.json` | No; it is git-ignored |
+| `state/` (the state directory; see `auth.state_dir`) | The saved login: one file, `cookies.json` | No; it is git-ignored |
+
+**What the saved login holds.** `state/cookies.json` is the whole of it: a JSON list holding
+the portal's session cookie, `sessionid`, set for the portal's own host, with the eight fields
+a browser needs to send it back (`name`, `value`, `domain`, `path`, `expires`, `httpOnly`,
+`secure`, `sameSite`). The file can be read only by its owner, in a directory only its owner
+can enter. No browser profile is kept, and no cookie from any site the sign-in passed
+through. To check a state directory against this:
+
+    uv run python evals/state_checks.py
+
+It prints `OK`, or lists what is there that should not be, by name and site and never by
+value.
 
 ## 4. Settings
 

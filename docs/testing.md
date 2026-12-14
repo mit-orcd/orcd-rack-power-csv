@@ -20,23 +20,25 @@ does not go in.
 
 ## 2. Offline tests
 
-In `tests/`: 191 tests on the program, plus the document tests, whose number grows with the
+In `tests/`: 238 tests on the program, plus the document tests, whose number grows with the
 number of documents. They use a fake portal and invented rows, pods and racks, and need no
 network, browser or login.
 
 | File | Tests | What it protects |
 |---|---|---|
-| `test_rules.py` | 13 | The configuration rules: where each kind of knowledge may be written. See section 3 |
+| `test_rules.py` | 14 | The configuration rules: where each kind of knowledge may be written. See section 3 |
 | `test_settings.py` | 24 | The settings loader is strict: missing, unknown, mistyped and out-of-range keys each fail and name the key; paths resolve against the settings file |
 | `test_schema.py` | 5 | Column order, number and time formats, and that an absent reading renders as an empty cell |
-| `test_portal_pure.py` | 36 | URL building, recognising the portal page, reading the selectors, and parsing a pod response in every shape seen or feared |
+| `test_portal_pure.py` | 50 | URL building, recognising the portal page, which cookies the portal needs, reading the selectors, and parsing a pod response in every shape seen or feared |
 | `test_client.py` | 15 | Pacing, retry and backoff, and how each kind of bad response is classified |
 | `test_topology.py` | 20 | The topology file round-trips, is byte-stable, rejects invalid content, and reports changes correctly |
 | `test_probe.py` | 13 | The probe asks only for the page and the advertised pairs, is all or nothing, and the `probe` command's behaviour |
 | `test_collect.py` | 13 | Every rack status, that empty pairs are skipped, that one failed pod does not stop a run, and the `collect` command's exit codes |
 | `test_summary_output.py` | 11 | Summary arithmetic and counts; run directory naming; atomic, never-overwriting writes; the run record |
-| `test_cli.py` | 16 | Usage errors, which settings file is used, `auth`, and that only `auth login` opens a visible browser |
+| `test_cli.py` | 17 | Usage errors, which settings file is used, `auth`, that a login is checked from a fresh session, and that only `auth login` opens a visible browser |
 | `test_run_checks.py` | 25 | That the run checker passes a good run and catches each kind of damage |
+| `test_saved_login.py` | 11 | That a login is saved without any other site's cookies, that an older file gives the browser only what is needed, and the file's permissions |
+| `test_state_checks.py` | 20 | That the state checker passes what the program saves and catches each kind of excess |
 | `test_docs.py` | Several per document | The markdown rules, that links and cited tests exist, that every plan is indexed, that guides use invented rack names, and that `AGENTS.md` stays short |
 
 ## 3. Rule tests
@@ -55,6 +57,7 @@ These tests are what make the configuration rules in `AGENTS.md` real.
 | `test_column_names_are_written_only_in_the_schema` | A multi-word CSV column name is written as a literal outside `schema.py` |
 | `test_topology_file_fields_are_written_only_in_the_topology_module` | A topology field name is written outside `topology.py` |
 | `test_url_parameter_names_are_written_only_in_the_protocol_module` | A portal query parameter name is written outside `portal/protocol.py` |
+| `test_session_cookie_names_are_written_only_in_the_protocol_module` | The name of the portal's session cookie is written outside `portal/protocol.py` |
 | `test_response_field_names_are_written_only_in_the_parser` | A portal JSON field name is written outside `portal/parser.py` |
 | `test_only_the_settings_module_reads_toml` | Any module but `settings.py` imports the TOML reader |
 | `test_only_the_session_module_imports_playwright` | Any module but `portal/session.py` imports Playwright |
@@ -79,6 +82,7 @@ code near one of these, run the named tests first.
 | Only `auth login` opens a visible browser | `test_cli.py::TestBrowserVisibility` |
 | Exit code 2 means only "login required" | `test_cli.py::TestUsage`, and the login cases in `test_cli.py`, `test_probe.py`, `test_collect.py` |
 | An expired login is recognised and not retried | `test_client.py::test_login_detour_is_recognised_and_not_retried` |
+| The saved login holds only what the portal needs | `test_saved_login.py`, `test_portal_pure.py::TestSessionCookies`, the state checker, and the eval `test_saved_login_holds_only_what_the_portal_needs` |
 | The offline tests need no network | `test_rules.py::test_only_the_session_module_imports_playwright`; every test uses the fake portal |
 | The documents follow the markdown rules and their links work | `test_docs.py` |
 
@@ -104,11 +108,18 @@ It checks that:
 It is used in three places: by hand on any run, by the offline tests on synthetic runs, and by
 the live evals on a real one.
 
+**The state checker.** `evals/state_checks.py` does the same for the saved login, against the
+contract in [`reference.md`](reference.md) section 3. It states for itself what a saved login
+may hold and reads the state directory as plain files. It reports, by name and site and never
+by value: any file or directory other than the cookie file; a cookie for another site; a
+portal cookie that is not needed; a field a browser does not need; and permissions that let
+other users in. Run it by hand with `uv run python evals/state_checks.py`.
+
 ## 6. Live evals
 
-`evals/test_live_portal.py`. Three checks, run on purpose, never as part of `uv run pytest`.
+`evals/test_live_portal.py`. Four checks, run on purpose, never as part of `uv run pytest`.
 They make one request for the page, one for a pod, and one `collect`, all paced, and write only
-to a temporary directory. They read the settings file the command line would use, so
+to a temporary directory. The fourth makes no request. They read the settings file the command line would use, so
 `RACK_POWER_CSV_SETTINGS` must name your own copy; the shipped file names no portal.
 
 | Eval | What it establishes |
@@ -116,6 +127,7 @@ to a temporary directory. They read the settings file the command line would use
 | `test_portal_page_still_advertises_its_rows_and_pods` | The page's selectors can still be read, and match the local topology |
 | `test_one_pod_still_parses_into_complete_readings` | A pod response still has the shape the parser expects: every rack with a side and a power value |
 | `test_collect_writes_a_run_that_conforms_to_the_contract` | The whole path works end to end and the run passes the run checker |
+| `test_saved_login_holds_only_what_the_portal_needs` | The state directory on this machine passes the state checker |
 
 **Reading a failure.** The message says which of five things has happened:
 
@@ -127,7 +139,7 @@ to a temporary directory. They read the settings file the command line would use
 | "the topology file is out of date" | Racks, rows or pods have changed at the facility. Not a regression | `uv run rack-power-csv probe`, then rerun |
 | Anything else | The portal has changed its page or responses, or the program has regressed | Compare with the recon record; see [`howto/dev-extend.md`](howto/dev-extend.md) section 5 |
 
-**Last known good:** 2026-12-14, 3 passed in 96 seconds.
+**Last known good:** 2026-12-14, 4 passed in 107 seconds.
 
 ## 7. Checks that are still done by hand
 

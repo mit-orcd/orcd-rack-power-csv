@@ -36,14 +36,21 @@ You should then see:
 
 - **Where the session is kept.** In the state directory named by `auth.state_dir` in your
   settings file: as shipped, `state/` at the repo root, which git ignores. Nothing is written
-  to your home directory. It holds login cookies, so do not share it, and leave it out of any
-  copy or archive you make of the repo.
-- **How long it lasts.** Not measured. A session has been seen to last at least several hours.
-  When it lapses, `probe` and `collect` stop with exit code 2 and tell you to log in.
+  to your home directory.
+- **What is kept.** One file, `cookies.json`, holding one cookie: the portal's own session
+  cookie. No browser profile, no history, and nothing from your institution's sign-on or its
+  second-factor service. That one cookie is still a key to the portal, so do not share the
+  file, and leave `state/` out of any copy or archive you make of the repo. To check what is
+  there: `uv run python evals/state_checks.py`.
+- **Every login is a full sign-in.** Because nothing from the sign-in sites is kept, each
+  `auth login` asks for your credentials and second factor again.
+- **How long it lasts.** The portal issues its session cookie for two weeks. Whether it ends a
+  session sooner is not known. When it lapses, `probe` and `collect` stop with exit code 2
+  and tell you to log in.
 - **Only this command opens a window.** `probe` and `collect` never do, so they are safe to
   run when nobody is watching.
-- **One command at a time.** The session is a single browser profile. Wait for one command to
-  finish before starting another.
+- **Commands do not block each other.** Each starts its own browser with a copy of the saved
+  cookie. Still, be sparing: two commands at once is twice the requests.
 
 ## 4. If something goes wrong
 

@@ -88,7 +88,7 @@ All under `src/rack_power_csv/`. Each kind of knowledge has exactly one home.
 | `collect.py` | Collect logic: one fetch per populated pod; assigns each rack a status |
 | `summary.py` | Rack rows to pod, row and total lines |
 | `output.py` | Run directory layout, file names, the run record's fields |
-| `portal/protocol.py` | The portal's URLs and the two parameter names |
+| `portal/protocol.py` | The portal's URLs, the two parameter names and the session cookie name |
 | `portal/selectors.py` | Finding the advertised rows and pods in the page HTML |
 | `portal/parser.py` | The JSON response's field names and the side mapping |
 | `portal/client.py` | Fetch, validate, pace and retry |
@@ -96,14 +96,14 @@ All under `src/rack_power_csv/`. Each kind of knowledge has exactly one home.
 | `portal/errors.py` | Error types |
 
 Outside `src/`: `tests/` (offline tests; fake portal and builders in `tests/builders.py`),
-`evals/` (live checks, and `run_checks.py`, which states the output contract independently),
+`evals/` (live checks, and `run_checks.py` and `state_checks.py`, each stating its contract),
 and `tools/capture.py` (saves raw portal responses for study).
 
 ## 6. Things to know about the portal
 
 - **Login** is CILogon with institutional single sign-on. There is no API key.
-- **Session state** lives in the state directory named in the settings file: as shipped,
-  the git-ignored `state/`. It is never committed. Only one command can use it at a time.
+- **Session state** is one file in the git-ignored `state/`, holding only the portal's
+  session cookie: no browser profile, nothing from the sign-in sites. Never committed.
 - **An expired login is not an error status.** It is a 200 HTML response whose final URL is
   off the portal. The client detects it from the final URL.
 - **Data** comes from a JSON view of the portal page, one request per row and pod. A position

@@ -7,7 +7,8 @@ They are not part of ``uv run pytest``. They make about as many requests as one
 
 A failure here means one of three things, and the message says which: the login
 has expired, the portal has changed in a way the program does not expect, or the
-program has regressed. See docs/testing.md.
+program has regressed. See docs/testing.md. One further check makes no request:
+it judges what the saved login holds.
 """
 
 from __future__ import annotations

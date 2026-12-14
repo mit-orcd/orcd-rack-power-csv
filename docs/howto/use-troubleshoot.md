@@ -21,7 +21,7 @@ last command, run `echo $?` straight after it.
 | `Login required: the portal sent the request to ... for login` | The saved login has expired, or there is none | `uv run rack-power-csv auth login` |
 | `Login required: the login was not completed ...` | The login window was closed early or timed out | Run `auth login` again; leave the window open until it closes itself |
 | `could not start the browser: ... Executable doesn't exist ...` | The browser build is missing, often after `uv sync` updated Playwright | `uv run playwright install chromium` |
-| `could not start the browser: ...` with any other detail | Usually another command is still using the saved login | Wait for the other command, then rerun |
+| `could not start the browser: ...` with any other detail | The browser could not be launched | Rerun; if it persists, reinstall it with `uv run playwright install chromium` |
 | `... can be read by other users; run: chmod 600 ...` | The cookie file's permissions are too open | Run the `chmod` command shown |
 | `... is not valid JSON; log in again` | The cookie file is damaged | `uv run rack-power-csv auth login` |
 
@@ -57,6 +57,7 @@ last command, run `echo $?` straight after it.
 |---|---|---|
 | `request to https://PORTAL_PATH failed: ...` | The program is reading the shipped settings, whose portal address is a placeholder | Make your own settings file and point `RACK_POWER_CSV_SETTINGS` at it: [Install](use-install.md) step 5 |
 | `request to ... failed: ...` | Network trouble or a timeout | Check your connection; rerun |
+| `the login completed, but the portal did not set its session cookie ...` | The portal has changed the cookie it uses to recognise a login | The program needs a change: see [Extend](dev-extend.md) section 5, and the session recon record |
 | `the portal returned status 5..` | The portal is having trouble | Rerun later |
 | `expected application/json, got text/html` | The portal answered with a page instead of data | Open the portal in a browser. If it is showing a maintenance or error page, wait. If it looks normal, the portal may have changed: see the last row |
 | `the row selector was not found ...` or `the pod selector ...` | The portal page no longer has the selectors the probe reads | Open the portal in a browser. If the ROW and POD buttons are gone or different, the program needs a change: see [`dev-extend.md`](dev-extend.md) section 5 |

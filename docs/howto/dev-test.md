@@ -173,6 +173,15 @@ It prints `OK` or lists the problems. Use it on a run you have just made by hand
 change. If you add a column or a file, extend the checker in the same change: it states the
 output contract independently of the program, which is the point of it.
 
+The saved login has a checker of the same kind:
+
+    uv run python evals/state_checks.py
+
+It prints `OK` if the state directory holds only the portal's session cookie, and otherwise
+lists what should not be there. Run it after any change to `portal/session.py`, and after a
+login. If the portal comes to need another cookie, change `portal/protocol.py` and this
+checker in the same change, with a trial like the one in the session recon record.
+
 ## 10. Check that a missing login is handled
 
 This confirms that with no session the commands stop cleanly and write nothing. It makes one

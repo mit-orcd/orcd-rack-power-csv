@@ -77,7 +77,7 @@ and named.
 | Group | Modules | Reaches outside |
 |---|---|---|
 | Wiring | `cli.py` | Yes: the command line, loading config, opening the session, exit codes |
-| Browser | `portal/session.py` | Yes: Chromium and the state directory |
+| Browser | `portal/session.py` | Yes: Chromium and the one cookie file in the state directory |
 | File formats | `settings.py`, `topology.py`, `output.py`, `files.py` | Only the paths they are handed |
 | Portal knowledge | `portal/protocol.py`, `selectors.py`, `parser.py`, `client.py`, `errors.py` | No. The client calls a fetch function it is given |
 | Logic | `probe.py`, `collect.py`, `summary.py` | No |
@@ -97,9 +97,11 @@ The module-by-module table is in [`AGENTS.md`](../AGENTS.md) section 5.
 
 ### 5.1 auth login
 
-Opens a visible browser on the portal page with the saved profile, waits until the browser is
-back on the portal page after the login detour, saves the cookies with owner-only permissions,
-then checks the session with one request.
+Opens a visible browser on the portal page, with no saved profile, and waits until the browser
+is back on the portal page after the login detour. Of all the cookies the browser then holds,
+it saves only the portal's session cookie, with owner-only permissions, and closes the
+browser, which discards the rest. It then checks the login with one request from a second,
+fresh browser that has only the saved file, so the check proves that what was saved is enough.
 
 ### 5.2 probe
 
@@ -144,7 +146,8 @@ These are the properties later work must not break. Each is guarded by a test or
 
 1. No row, pod, rack name or rack count appears in source or in the settings file.
 2. Each kind of knowledge has one home: column names in `schema.py`, JSON field names in
-   `portal/parser.py`, URL parameters in `portal/protocol.py`, topology fields in `topology.py`.
+   `portal/parser.py`, URL parameters and the session cookie name in `portal/protocol.py`,
+   topology fields in `topology.py`.
 3. The probe requests only the page and the pairs the page advertises.
 4. Only `probe` writes the topology, and it writes all of it or none.
 5. An absent reading is an empty cell, never zero.
@@ -153,6 +156,8 @@ These are the properties later work must not break. Each is guarded by a test or
 8. Only `auth login` opens a visible browser.
 9. Exit code 2 means login required and nothing else.
 10. The offline tests need no login, no browser and no network.
+11. The saved login holds only what the portal needs: its session cookie, for its own host.
+    No browser profile, and nothing from any site the sign-in passed through.
 
 ## 8. Where to extend it
 
@@ -166,11 +171,12 @@ These are the properties later work must not break. Each is guarded by a test or
 
 ## 9. Known limits
 
-- **One command at a time.** The saved login is a single browser profile.
+- **Every login is a full sign-in.** Nothing from the sign-in sites is kept between logins.
 - **A browser is started for every command**, even though no page is rendered for the data.
 - **A run takes a minute or more**, and its readings are that far apart.
 - **`collect` does not look at pairs that were empty at probe time.**
-- **Session lifetime is unknown**, and nothing warns before it lapses.
+- **A login lasts at most the two weeks of the portal's session cookie**, perhaps less, and
+  nothing warns before it lapses.
 - **Nothing schedules runs or joins them.**
 
 What is known about lifting each of these is in [`roadmap.md`](roadmap.md).

@@ -10,6 +10,7 @@ detail to repeat the work or to pick it up where it stopped.
 | [`lessons.md`](lessons.md) | What the earlier projects and the portal taught, the user's standing guidance, and what is still unknown |
 | [`../plans/`](../plans/README.md) | The plans themselves, with their status |
 | [`../portal-recon-20261213.md`](../portal-recon-20261213.md) | What the live portal returned when it was examined |
+| [`../portal-recon-20261214-session-state.md`](../portal-recon-20261214-session-state.md) | What the saved login held, and the trial that showed how little the portal needs |
 
 **Keep this directory current.** At the end of each phase, add the user's prompts to
 `prompts.md`, new decisions to `decisions.md`, anything learned to `lessons.md`, and a row to
@@ -37,6 +38,7 @@ The commit ids are those of the published history, which was rewritten on 2026-1
 | 15:18 | User test | The user ran `collect` themselves | A third run on disk |
 | 17:00 | Documentation | The user asked for documents, history and evals (prompt 7) | Plan 03; branch `docs-and-evals`; 185 program tests, document tests, 3 live evals |
 | 12-14 | Publication | The user asked for a public repo (prompt 9). Audit of files and history; two questions answered (prompt 10); the topology file untracked; history rewritten; repo created private and checked from a fresh clone; the user chose to keep it private for now (prompt 13). Then the portal address in the shipped settings became a placeholder (prompt 14) the last real rack name was removed with a second rewrite (prompt 15), and the saved login moved from the home directory into a git-ignored `state/` in the repo (prompt 16) | Plan 04; `mit-orcd/orcd-rack-power-csv`, private |
+| 12-14 | Saved login | The user asked for a check that the session state holds nothing extraneous (prompt 17). It held 28 cookies, 26 of them for sign-in sites, and a whole browser profile. A trial showed one cookie is enough; the program now saves only that | Plan 05; session recon record; `evals/state_checks.py` |
 
 ## 2. Repeating the development
 
