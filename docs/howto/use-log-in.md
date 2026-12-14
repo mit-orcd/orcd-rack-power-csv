@@ -44,6 +44,9 @@ You should then see:
   there: `uv run python evals/state_checks.py`.
 - **Every login is a full sign-in.** Because nothing from the sign-in sites is kept, each
   `auth login` asks for your credentials and second factor again.
+- **If the saved login is still valid, nothing happens.** The window opens on the portal
+  page, closes at once, and the same cookie is kept. `auth login` does not start a new
+  session while the old one works.
 - **How long it lasts.** The portal issues its session cookie for two weeks. Whether it ends a
   session sooner is not known. When it lapses, `probe` and `collect` stop with exit code 2
   and tell you to log in.

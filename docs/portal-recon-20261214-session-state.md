@@ -66,7 +66,18 @@ URL builder.
 4. Two commands can run at once: they no longer share a profile. This was seen to work.
 5. Every login is a full sign-in. Nothing from the identity providers is remembered.
 
-## 5. Not established
+## 5. A real sign-in, afterwards
+
+With the program changed, the saved cookie was set aside and the user signed in through
+`auth login`: CILogon, the institution's sign-on, and the second factor.
+
+- The state directory then held one file with one cookie, the portal's `sessionid`, newly
+  issued and expiring 14.0 days later. The state check passed.
+- `auth status`, from a fresh browser with only that file, reported a valid session.
+- An earlier attempt with the saved cookie still in place opened the window on the portal
+  page and closed it at once: a valid login is not replaced.
+
+## 6. Not established
 
 - Whether the portal ends a session before the cookie's two weeks are up.
 - Whether the old state ever made a later login shorter. It cannot now.

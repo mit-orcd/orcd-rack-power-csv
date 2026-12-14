@@ -119,6 +119,10 @@ These came from the user's own words and apply to all future work here.
 - **Find the minimum by trial, not by guess.** Six paced requests with chosen subsets of
   cookies showed that one cookie is enough, that the portal does not re-issue it, and that
   no profile is needed. The record is `docs/portal-recon-20261214-session-state.md`.
+- **To test a login, first be logged out.** The first live test of the new login path proved
+  little: the saved cookie was still valid, so the window opened on the portal and closed
+  with no sign-in. The test that counted set the cookie aside first, with the old one kept
+  to restore if the sign-in failed.
 - **Check a login from outside the browser that made it.** The login browser holds every
   cookie from the sign-in, so a check made inside it says nothing about what was saved.
 - **Keep a plan to its own repo.** A note in the draft plan about a different repository

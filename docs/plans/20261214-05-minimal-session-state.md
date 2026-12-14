@@ -1,7 +1,7 @@
 # Plan 05: the saved login holds only what the portal needs
 
 - **Written:** 2026-12-14
-- **Status:** approved 2026-12-14
+- **Status:** approved 2026-12-14; implemented 2026-12-14. See section 6
 - **Builds on:** [plan 04](20261214-04-publish-to-github.md), which moved the saved login
   into the repo directory
 
@@ -149,3 +149,49 @@ independently of the program:
 `tests/test_cli.py`, `docs/portal-recon-20261214-session-state.md` (new), and the documents
 in step 6. Reused: `files.atomic_write_text`, `protocol.is_portal_page`,
 `cli.default_settings_file`, the builders in `tests/builders.py`.
+
+## 6. Outcome and departures
+
+Added after the work was done. Sections 1 to 5 are left as approved.
+
+All six steps were carried out. The saved login on this machine is one file of 195 bytes
+holding one cookie, and the program can no longer save anything else.
+
+**What the trial found** (step 2; the record is
+[`docs/portal-recon-20261214-session-state.md`](../portal-recon-20261214-session-state.md)):
+
+- The portal's `sessionid` alone is enough for the page and for a pod's data.
+- `csrftoken` is not needed for reading, and nothing from any other site is needed.
+- The portal does not re-issue its session cookie, so nothing is written back after a run. The
+  conditional item in step 3 was therefore not built.
+
+**What was checked, and passed:**
+
+- The three gates: 307 tests, of which 46 are new.
+- The state checker on the state as it was found: 28 problems, being the 26 other-site
+  cookies, `csrftoken`, and the browser profile of 317 files. After the cleanup: `OK`.
+- From the cleaned state: `auth status`, a dry-run probe reporting no changes, and the live
+  evals, 4 in 107 seconds.
+- Two `auth status` commands at once both succeeded, so the documents no longer say that only
+  one command can use the login at a time.
+- A real sign-in by you, with the saved cookie set aside first: one new cookie saved, expiring
+  14.0 days later; the state check passed; `auth status` from a fresh browser was valid.
+
+**Departures from the plan:**
+
+- **The cookie's domain must equal the portal's host.** The plan said "matches". A cookie set
+  for a parent domain is refused, which is the stricter reading and avoids any question of how
+  far up a parent may be.
+- **A missing session cookie after a login is reported as a portal failure,** exit code 3, not
+  as a usage error. It means the portal has changed.
+- **`BrowserSession` is given the portal address,** so that saving and loading apply the same
+  rule. `tools/capture.py` now opens its session through the command line's `connect`.
+- **The live login test took two attempts.** The first proved little, because the saved login
+  was still valid and the window closed with no sign-in. The second set the cookie aside.
+- **A rule test was added** that the session cookie's name is written only in
+  `portal/protocol.py`. The state checker states the name again on purpose, as the run checker
+  states the column names.
+
+**What you gave up,** as section 2 said: every `auth login` is now a full sign-in.
+
+**Still not known:** whether the portal ends a session before the cookie's two weeks are up.
