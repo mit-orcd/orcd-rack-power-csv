@@ -122,7 +122,7 @@ to a temporary directory.
 | "the topology file is out of date" | Racks, rows or pods have changed at the facility. Not a regression | `uv run rack-power-csv probe`, then rerun |
 | Anything else | The portal has changed its page or responses, or the program has regressed | Compare with the recon record; see [`howto/dev-extend.md`](howto/dev-extend.md) section 5 |
 
-**Last known good:** 2026-12-13, 3 passed in 87 seconds.
+**Last known good:** 2026-12-14, 3 passed in 96 seconds.
 
 ## 7. Checks that are still done by hand
 
