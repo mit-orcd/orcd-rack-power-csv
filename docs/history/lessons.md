@@ -102,8 +102,12 @@ These came from the user's own words and apply to all future work here.
 - **A careful history can carry what should not be published.** The record of prompts, plans
   and lessons held local paths and a remark about another project. Read the history documents
   as closely as the code before publishing.
-- **Publish in two steps.** The repo was created private, cloned fresh and checked, and only
-  then made public. The fresh clone also showed what a new user gets: no topology file.
+- **Publish in two steps.** The repo was created private, cloned fresh and checked, with the
+  switch to public left as a separate step for the user to take. The fresh clone also showed
+  what a new user gets: no topology file.
+- **Scan commit messages as well as files.** The first scan of the history looked only at
+  changed lines and missed a local path in a commit message. The check after the rewrite
+  caught it, and the rewrite was run again with a rule for messages.
 - **Keep a plan to its own repo.** A note in the draft plan about a different repository
   puzzled the user and was removed. Raise such things in conversation, not in the plan.
 

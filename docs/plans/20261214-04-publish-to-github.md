@@ -1,7 +1,8 @@
 # Plan 04: publish the repo as mit-orcd/orcd-rack-power-csv
 
 - **Written:** 2026-12-14
-- **Status:** approved 2026-12-14
+- **Status:** approved 2026-12-14; steps 1 to 6 implemented 2026-12-14. Step 7, making the
+  repo public, waits for the user. See section 6
 - **Builds on:** [plan 03](20261213-03-docs-history-and-evals.md), which left the repo with no
   remote and its branches unmerged
 
@@ -153,3 +154,51 @@ After the push, in a fresh clone from GitHub into a temporary directory:
 `pyproject.toml`, `tests/test_rules.py`, `evals/test_live_portal.py`, `docs/reference.md`,
 `docs/testing.md`, `docs/roadmap.md`, `docs/howto/use-*.md`, `docs/history/*.md`,
 `docs/plans/README.md`, `docs/portal-recon-20261213.md`.
+
+## 6. Outcome and departures
+
+Added after the work was done. Sections 1 to 5 are left as approved.
+
+Steps 1 to 6 were carried out. The repo exists at `mit-orcd/orcd-rack-power-csv` and is
+**private**. Asked whether to make it public, you chose to keep it private for now, so step 7
+has not been done.
+
+**What was checked, and passed:**
+
+- In the rewritten repo: the three gates; the live evals, 3 in 96 seconds; no topology file in
+  any commit; none of the scrubbed strings and no credential shapes anywhere in the history.
+- Commit by commit, the rewritten history differs from the original only in the removed
+  topology file and four scrubbed documents: the recon record, plan 01, and the prompts and
+  lessons in the history.
+- In a fresh clone from GitHub: 74 files, `main` only, the same tip as the local repo; a fresh
+  install passes all 251 tests with no topology file; `collect` stops and says to run a probe;
+  GitHub reports the license as MIT.
+- `config/topology.json`, `data/` and `recon/` were on disk and unchanged throughout.
+
+**Departures from the plan:**
+
+- **One commit message was changed.** Section 3 said messages would be kept. The message of
+  the first commit held a local path, which the file rules do not reach, so the rewrite was run
+  again with the same path rule applied to messages. The check in section 4 is what found it.
+- **The history was updated in two commits, not one.** The prompts, decisions and lessons were
+  written in step 2, as the plan said; the cited commit ids were corrected in step 5, once the
+  new ids existed.
+- **One of your messages is summarised, not quoted,** in `docs/history/prompts.md` section 11,
+  because it quoted a note that was removed from the plan.
+- **The commit that first added the topology file still says so in its message,** though the
+  file is no longer in it. The message was left alone; this section is the explanation.
+
+**Left as they are, for you to judge:**
+
+- Plan 01 gives one real rack name as an example of the naming. It was not in the scope of the
+  two questions and is still there.
+- The original history, including the topology file, is kept locally in
+  `.git/pre-publication.bundle`, with the old-to-new commit map beside it. Neither is pushed.
+  Delete them when they are no longer wanted.
+
+**To finish, when you are ready:**
+
+    gh repo edit mit-orcd/orcd-rack-power-csv --visibility public --accept-visibility-change-consequences
+
+Then turn on secret scanning and push protection in the repo's security settings, and add
+topics. Until then the clone command in `README.md` works only for members with access.

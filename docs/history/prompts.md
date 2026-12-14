@@ -6,7 +6,7 @@ markdown rules.
 
 The work was done by an AI coding agent (Claude Code) working in the parent directory
 `~/projects/power-work-r9/`. Sections 1 to 8 took place on 2026-12-13, and
-sections 9 to 12 on 2026-12-14.
+sections 9 to 13 on 2026-12-14.
 
 ## 1. The opening request
 
@@ -225,3 +225,13 @@ repos in the org carry. The package and the command keep the name `rack-power-cs
 The user approved it through the plan approval control, with no text.
 
 **What it led to:** the work recorded in plan 04 and its outcome section.
+
+## 13. Whether to make the repo public
+
+**Context:** the repo had been created private, pushed, and checked from a fresh clone. The
+agent reported the results and asked whether to make it public now, with two options.
+
+    Keep it private for now
+
+**What it led to:** the repo stays private. Step 7 of plan 04 is left for the user, and the
+command for it is in that plan's outcome section.

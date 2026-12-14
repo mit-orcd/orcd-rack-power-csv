@@ -94,4 +94,5 @@ What is known about each of the items in section 6 is in [`../roadmap.md`](../ro
 | D-46 | The recon record gives no pod power totals; the counts of rows, pods and racks stay | The user's choice among three levels of redaction | User, prompt 10 |
 | D-47 | The license stays MIT, with `mit-orcd` as the holder | Asked for, and already so | User, prompt 9 |
 | D-48 | The repo is created private, checked from a fresh clone, and made public only on the user's word | Publishing cannot be taken back | Default, plan 04 |
+| D-50 | The repo stays private until the user has looked it over | The user's reply when asked whether to make it public | User, prompt 13 |
 | D-49 | Only `main` is pushed; work still happens on a branch per phase | One public line of history; D-04 otherwise stands | Default, plan 04 |
