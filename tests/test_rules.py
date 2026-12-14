@@ -71,6 +71,16 @@ def test_shipped_settings_file_is_valid_and_holds_only_declared_keys():
     load_settings(REPO / "config" / "settings.toml")
 
 
+def test_shipped_settings_file_names_no_real_portal():
+    base_url = load_settings(REPO / "config" / "settings.toml").portal.base_url
+
+    assert base_url == "https://PORTAL_PATH", "the real address belongs in settings.local.toml"
+
+
+def test_local_settings_file_is_ignored_by_git():
+    assert "config/settings.local.toml" in (REPO / ".gitignore").read_text().splitlines()
+
+
 def test_shipped_topology_file_is_ignored_by_git():
     topology_file = load_settings(REPO / "config" / "settings.toml").paths.topology_file
     ignored = (REPO / ".gitignore").read_text().splitlines()

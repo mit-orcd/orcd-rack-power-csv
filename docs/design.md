@@ -62,7 +62,7 @@ ever hard-coded.
 | Written by | A person | The `probe` command, only |
 | Read by | `settings.py`, only | `topology.py`, only |
 | Changes when | Someone decides to | The facility changes |
-| Committed | Yes | No; it describes the facility, so git ignores it |
+| Committed | Yes, with a placeholder for the portal address; the real one is in a git-ignored copy | No; it describes the facility, so git ignores it |
 
 `cli.py` loads each once and passes the resulting object to whatever needs it. No other module
 opens a config file, and nothing is read at import time. Rows and pods are carried as opaque

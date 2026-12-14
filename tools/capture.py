@@ -3,7 +3,8 @@
     uv run python tools/capture.py                 the portal page
     uv run python tools/capture.py <row> <pod>     one pod's JSON
 
-Uses the saved login and the settings file, makes one request, and writes the
+Uses the saved login and the settings file the program would use, makes one
+request, and writes the
 raw body to recon/captures/, which git ignores. A developer's tool for
 investigating the portal; the program itself never uses it. See
 docs/howto/dev-investigate-portal.md.
@@ -15,6 +16,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from rack_power_csv.cli import default_settings_file
 from rack_power_csv.model import PodKey
 from rack_power_csv.portal import protocol
 from rack_power_csv.portal.session import BrowserSession
@@ -27,7 +29,7 @@ CAPTURES = REPO / "recon" / "captures"
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("pair", nargs="*", metavar="ROW POD", help="omit for the portal page")
-    parser.add_argument("--settings", type=Path, default=REPO / "config" / "settings.toml")
+    parser.add_argument("--settings", type=Path, default=default_settings_file())
     args = parser.parse_args(arguments)
     if len(args.pair) not in (0, 2):
         parser.error("give both a row and a pod, or neither")

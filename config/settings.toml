@@ -4,7 +4,10 @@
 # Relative paths are resolved against the directory that holds this file.
 
 [portal]
-base_url = "https://portal.mghpcc.org/energy/pod/"
+# A placeholder: the shipped file names no portal. Copy this file to settings.local.toml,
+# which git ignores, set the address of the portal page there, and point the
+# RACK_POWER_CSV_SETTINGS environment variable at the copy.
+base_url = "https://PORTAL_PATH"
 request_pause_seconds = 1.0
 request_timeout_seconds = 30
 max_attempts = 3

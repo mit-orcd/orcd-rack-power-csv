@@ -20,13 +20,13 @@ does not go in.
 
 ## 2. Offline tests
 
-In `tests/`: 186 tests on the program, plus the document tests, whose number grows with the
+In `tests/`: 190 tests on the program, plus the document tests, whose number grows with the
 number of documents. They use a fake portal and invented rows, pods and racks, and need no
 network, browser or login.
 
 | File | Tests | What it protects |
 |---|---|---|
-| `test_rules.py` | 10 | The configuration rules: where each kind of knowledge may be written. See section 3 |
+| `test_rules.py` | 12 | The configuration rules: where each kind of knowledge may be written. See section 3 |
 | `test_settings.py` | 24 | The settings loader is strict: missing, unknown, mistyped and out-of-range keys each fail and name the key; paths resolve against the settings file |
 | `test_schema.py` | 5 | Column order, number and time formats, and that an absent reading renders as an empty cell |
 | `test_portal_pure.py` | 36 | URL building, recognising the portal page, reading the selectors, and parsing a pod response in every shape seen or feared |
@@ -35,7 +35,7 @@ network, browser or login.
 | `test_probe.py` | 13 | The probe asks only for the page and the advertised pairs, is all or nothing, and the `probe` command's behaviour |
 | `test_collect.py` | 13 | Every rack status, that empty pairs are skipped, that one failed pod does not stop a run, and the `collect` command's exit codes |
 | `test_summary_output.py` | 11 | Summary arithmetic and counts; run directory naming; atomic, never-overwriting writes; the run record |
-| `test_cli.py` | 14 | Usage errors, `auth`, and that only `auth login` opens a visible browser |
+| `test_cli.py` | 16 | Usage errors, which settings file is used, `auth`, and that only `auth login` opens a visible browser |
 | `test_run_checks.py` | 25 | That the run checker passes a good run and catches each kind of damage |
 | `test_docs.py` | Several per document | The markdown rules, that links and cited tests exist, that every plan is indexed, that guides use invented rack names, and that `AGENTS.md` stays short |
 
@@ -48,6 +48,8 @@ These tests are what make the configuration rules in `AGENTS.md` real.
 |---|---|
 | `test_no_rack_name_in_source_or_settings` | Anything shaped like a rack name appears in `src/` or `config/settings.toml` |
 | `test_shipped_settings_file_is_valid_and_holds_only_declared_keys` | The committed settings file has a key the code does not declare, or lacks one it does |
+| `test_shipped_settings_file_names_no_real_portal` | The shipped settings file carries a portal address other than the placeholder |
+| `test_local_settings_file_is_ignored_by_git` | `.gitignore` no longer lists the local settings file, so a real portal address could be committed |
 | `test_shipped_topology_file_is_ignored_by_git` | `.gitignore` no longer lists the topology file the shipped settings name, so facility layout could be committed |
 | `test_column_names_are_written_only_in_the_schema` | A multi-word CSV column name is written as a literal outside `schema.py` |
 | `test_topology_file_fields_are_written_only_in_the_topology_module` | A topology field name is written outside `topology.py` |
@@ -105,19 +107,21 @@ the live evals on a real one.
 
 `evals/test_live_portal.py`. Three checks, run on purpose, never as part of `uv run pytest`.
 They make one request for the page, one for a pod, and one `collect`, all paced, and write only
-to a temporary directory.
+to a temporary directory. They read the settings file the command line would use, so
+`RACK_POWER_CSV_SETTINGS` must name your own copy; the shipped file names no portal.
 
 | Eval | What it establishes |
 |---|---|
-| `test_portal_page_still_advertises_its_rows_and_pods` | The page's selectors can still be read, and match the committed topology |
+| `test_portal_page_still_advertises_its_rows_and_pods` | The page's selectors can still be read, and match the local topology |
 | `test_one_pod_still_parses_into_complete_readings` | A pod response still has the shape the parser expects: every rack with a side and a power value |
 | `test_collect_writes_a_run_that_conforms_to_the_contract` | The whole path works end to end and the run passes the run checker |
 
-**Reading a failure.** The message says which of four things has happened:
+**Reading a failure.** The message says which of five things has happened:
 
 | Message mentions | Meaning | What to do |
 |---|---|---|
 | "No valid portal login" | The session has expired. Not a regression | `uv run rack-power-csv auth login`, then rerun |
+| "Could not reach the portal named in" | The settings file in use has no working portal address, usually because `RACK_POWER_CSV_SETTINGS` is not set. Not a regression | Follow [`howto/use-install.md`](howto/use-install.md) step 5, then rerun |
 | "No topology file" | This copy of the repo has not been probed yet. Not a regression | `uv run rack-power-csv probe`, then rerun |
 | "the topology file is out of date" | Racks, rows or pods have changed at the facility. Not a regression | `uv run rack-power-csv probe`, then rerun |
 | Anything else | The portal has changed its page or responses, or the program has regressed | Compare with the recon record; see [`howto/dev-extend.md`](howto/dev-extend.md) section 5 |

@@ -12,9 +12,9 @@ You do not need to install Python yourself; uv fetches a suitable one.
 
 ## 2. Steps
 
-**1. Go to the repo root:**
+**1. Go to the repo root,** the directory the clone made:
 
-    cd make_realtime_rack_summary_csv
+    cd orcd-rack-power-csv
 
 **2. Install the dependencies:**
 
@@ -35,6 +35,20 @@ login. It is needed even if you already have Chrome, and may be needed again aft
     uv run rack-power-csv --version
 
 You should see the program name and a version number.
+
+**5. Tell the program where the portal is.** The shipped `config/settings.toml` names no
+portal: its `base_url` is a placeholder. Make your own copy, which git ignores:
+
+    cp config/settings.toml config/settings.local.toml
+
+Open `config/settings.local.toml` and set `base_url` to the address of the portal page, the
+one with the ROW and POD buttons. Then tell the program to use your copy:
+
+    export RACK_POWER_CSV_SETTINGS=config/settings.local.toml
+
+Put that line in your shell profile, or run it in each new terminal, from the repo root.
+Every command in these guides assumes it is set. Leave `config/settings.toml` as it is, so
+that your address is never committed.
 
 ## 3. What next
 

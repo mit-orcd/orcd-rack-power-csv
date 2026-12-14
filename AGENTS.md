@@ -57,7 +57,8 @@ These are binding. They exist so that what the probe finds is written down once 
 `tests/test_rules.py` enforces them; extend it when you add a new kind of knowledge.
 
 - **Settings** (how the program behaves) live in `config/settings.toml`. Values are written
-  there and nowhere else; `settings.py` declares keys and types and carries no defaults.
+  there and nowhere else; `settings.py` declares keys and types and carries no defaults. The
+  shipped file names no portal; the address goes in a git-ignored `settings.local.toml` copy.
 - **Topology** (which rows, pods and racks exist) lives in `config/topology.json`. Only the
   probe command writes it. It is never edited by hand and, being git-ignored, never committed.
 - **One reader each.** Only `settings.py` reads the settings file and only `topology.py` reads

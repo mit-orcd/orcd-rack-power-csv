@@ -36,7 +36,8 @@ In this order; about twenty minutes in all.
     README.md                 overview and quick start
     pyproject.toml, uv.lock   project definition and pinned dependencies
     config/
-      settings.toml           how the program behaves; edited by hand
+      settings.toml           how the program behaves, as shipped; names no portal
+      settings.local.toml     your copy with the portal address; git-ignored
       topology.json           what exists on the portal; written only by probe; git-ignored
     src/rack_power_csv/       the program
       cli.py                  wiring: arguments, config loading, session, exit codes

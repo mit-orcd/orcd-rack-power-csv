@@ -42,20 +42,26 @@ Progress messages go to standard error. Results go to standard output.
 
 | Path | What it is | In git |
 |---|---|---|
-| `config/settings.toml` | How the program behaves; edited by hand | Yes |
+| `config/settings.toml` | How the program behaves, as shipped: the portal address is a placeholder | Yes |
+| `config/settings.local.toml` | Your copy of the settings, with the real portal address; chosen with `RACK_POWER_CSV_SETTINGS` | No; it is git-ignored |
 | `config/topology.json` | Which rows, pods and racks exist; written only by `probe` | No; it is git-ignored and local to each machine |
 | `data/` | The runs | No |
 | The state directory (see `auth.state_dir`) | The saved login: a `browser/` profile and `cookies.json` | No; it is outside the repo |
 
 ## 4. Settings
 
-`config/settings.toml`. Every key is required, unknown keys are rejected, and there are no
+`config/settings.toml` is the shipped file. Its `portal.base_url` is the placeholder
+`https://PORTAL_PATH`, so it reaches no portal as it stands. Copy it to
+`config/settings.local.toml`, set the real address there, and set `RACK_POWER_CSV_SETTINGS`
+to that path; see [Install](howto/use-install.md) step 5.
+
+Every key is required, unknown keys are rejected, and there are no
 defaults in the code. Relative paths are resolved against the directory holding the file; `~`
 is expanded.
 
 | Key | Type | Meaning |
 |---|---|---|
-| `portal.base_url` | text | Address of the portal page. Must be http or https |
+| `portal.base_url` | text | Address of the portal page. Must be http or https. A placeholder in the shipped file |
 | `portal.request_pause_seconds` | number, 0 or more | Pause before each request after the first |
 | `portal.request_timeout_seconds` | number, above 0 | How long to wait for one response |
 | `portal.max_attempts` | whole number, 1 or more | Tries per request before giving up |

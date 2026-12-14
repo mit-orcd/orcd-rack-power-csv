@@ -182,7 +182,7 @@ request.
     sed -e "s|^state_dir = .*|state_dir = \"$T/state\"|" \
         -e "s|^topology_file = .*|topology_file = \"$PWD/config/topology.json\"|" \
         -e "s|^output_root = .*|output_root = \"$T/data\"|" \
-        config/settings.toml > "$T/settings.toml"
+        "$RACK_POWER_CSV_SETTINGS" > "$T/settings.toml"
     uv run rack-power-csv --settings "$T/settings.toml" collect; echo "exit code: $?"
     ls "$T/data"
     rm -rf "$T"

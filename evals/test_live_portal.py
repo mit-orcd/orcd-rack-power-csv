@@ -12,23 +12,26 @@ program has regressed. See docs/testing.md.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 from builders import to_toml
 from run_checks import check_run
 
-from rack_power_csv.cli import ExitCode, connect, main
+from rack_power_csv.cli import ExitCode, connect, default_settings_file, main
 from rack_power_csv.settings import describe, load_settings
 from rack_power_csv.topology import TopologyNotFound, load_topology
 
-SETTINGS_FILE = Path(__file__).resolve().parents[1] / "config" / "settings.toml"
 PROBE_ADVICE = "the topology file is out of date; run: uv run rack-power-csv probe"
 
 
 @pytest.fixture(scope="module")
-def settings():
-    return load_settings(SETTINGS_FILE)
+def settings_file():
+    """The settings file the command line would use, so the evals read the same portal."""
+    return default_settings_file()
+
+
+@pytest.fixture(scope="module")
+def settings(settings_file):
+    return load_settings(settings_file)
 
 
 @pytest.fixture(scope="module")
@@ -40,9 +43,16 @@ def topology(settings):
 
 
 @pytest.fixture(scope="module", autouse=True)
-def logged_in():
-    if main(["--settings", str(SETTINGS_FILE), "auth", "status"]) != ExitCode.OK:
+def logged_in(settings_file):
+    code = main(["--settings", str(settings_file), "auth", "status"])
+    if code == ExitCode.LOGIN_REQUIRED:
         pytest.exit("No valid portal login. Run: uv run rack-power-csv auth login", returncode=2)
+    if code != ExitCode.OK:
+        pytest.exit(
+            f"Could not reach the portal named in {settings_file}. "
+            "Is portal.base_url set? See docs/howto/use-install.md",
+            returncode=2,
+        )
 
 
 def test_portal_page_still_advertises_its_rows_and_pods(settings, topology):

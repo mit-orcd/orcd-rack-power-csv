@@ -3,7 +3,13 @@ from __future__ import annotations
 import pytest
 from builders import LOGIN_URL, make_topology, page_html
 
-from rack_power_csv.cli import ExitCode, main
+from rack_power_csv.cli import (
+    DEFAULT_SETTINGS_FILE,
+    SETTINGS_ENVIRONMENT_VARIABLE,
+    ExitCode,
+    default_settings_file,
+    main,
+)
 from rack_power_csv.model import PodKey
 from rack_power_csv.portal import protocol
 from rack_power_csv.topology import save_topology
@@ -23,6 +29,18 @@ class TestUsage:
 
         assert code == ExitCode.USAGE
         assert "settings file not found" in capsys.readouterr().err
+
+
+class TestSettingsFileChoice:
+    def test_the_shipped_file_is_used_when_the_environment_names_none(self, monkeypatch):
+        monkeypatch.delenv(SETTINGS_ENVIRONMENT_VARIABLE, raising=False)
+
+        assert default_settings_file() == DEFAULT_SETTINGS_FILE
+
+    def test_the_environment_can_name_another_file(self, monkeypatch, tmp_path):
+        monkeypatch.setenv(SETTINGS_ENVIRONMENT_VARIABLE, str(tmp_path / "local.toml"))
+
+        assert default_settings_file() == tmp_path / "local.toml"
 
 
 class TestAuthStatus:

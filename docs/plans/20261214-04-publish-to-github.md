@@ -188,10 +188,8 @@ has not been done.
 - **The commit that first added the topology file still says so in its message,** though the
   file is no longer in it. The message was left alone; this section is the explanation.
 
-**Left as they are, for you to judge:**
+**Left as it is, for you to judge:**
 
-- Plan 01 gives one real rack name as an example of the naming. It was not in the scope of the
-  two questions and is still there.
 - The original history, including the topology file, is kept locally in
   `.git/pre-publication.bundle`, with the old-to-new commit map beside it. Neither is pushed.
   Delete them when they are no longer wanted.
@@ -202,3 +200,28 @@ has not been done.
 
 Then turn on secret scanning and push protection in the repo's security settings, and add
 topics. Until then the clone command in `README.md` works only for members with access.
+
+## 7. Later the same day
+
+Two further requests from you, made after section 6 was written. The repo was still private.
+
+**The shipped settings name no portal.** `portal.base_url` in `config/settings.toml` is now
+the placeholder `https://PORTAL_PATH`, as you asked. What follows from that was my choice:
+
+- The real address goes in `config/settings.local.toml`, which git ignores, selected with the
+  `RACK_POWER_CSV_SETTINGS` variable the command line already honoured. Your own copy was
+  made, so your commands work once that variable is set.
+- `cli.py` gained one function that says which settings file is in use. The evals and
+  `tools/capture.py` call it, so all three read the same file.
+- Two rule tests: the shipped file must carry the placeholder, and the local file must be
+  git-ignored.
+- The install guide has a new step, and the README, reference, troubleshooting and testing
+  guides say the same.
+
+The address itself is still in `README.md`, `AGENTS.md`, the guides, the plans, the history,
+and earlier commits of the settings file. You asked for the settings line only.
+
+**The last real rack name is gone.** Plan 01 gave one as an example. The history was
+rewritten a second time to replace it with an invented name in every commit, and `main` was
+force-pushed to the private repo. The commit ids cited in `docs/history/` were updated again.
+The local backup of the original history is unchanged.

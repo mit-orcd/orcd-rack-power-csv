@@ -36,7 +36,7 @@ saved login while you work.
 This makes one request and saves the page's HTML:
 
     status 200, text/html; charset=utf-8
-    final address https://portal.mghpcc.org/energy/pod/
+    final address <the portal address in your settings>
     44332 characters written to recon/captures/page.html
 
 If the final address is somewhere else, the tool says the login has probably expired.

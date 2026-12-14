@@ -55,13 +55,14 @@ last command, run `echo $?` straight after it.
 
 | Message contains | Cause | Fix |
 |---|---|---|
+| `request to https://PORTAL_PATH failed: ...` | The program is reading the shipped settings, whose portal address is a placeholder | Make your own settings file and point `RACK_POWER_CSV_SETTINGS` at it: [Install](use-install.md) step 5 |
 | `request to ... failed: ...` | Network trouble or a timeout | Check your connection; rerun |
 | `the portal returned status 5..` | The portal is having trouble | Rerun later |
 | `expected application/json, got text/html` | The portal answered with a page instead of data | Open the portal in a browser. If it is showing a maintenance or error page, wait. If it looks normal, the portal may have changed: see the last row |
 | `the row selector was not found ...` or `the pod selector ...` | The portal page no longer has the selectors the probe reads | Open the portal in a browser. If the ROW and POD buttons are gone or different, the program needs a change: see [`dev-extend.md`](dev-extend.md) section 5 |
 
 Each request is tried three times with a pause before the program gives up; the numbers are in
-`config/settings.toml`.
+your settings file.
 
 ## 4. A run was written but is incomplete (exit code 4)
 

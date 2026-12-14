@@ -108,6 +108,10 @@ These came from the user's own words and apply to all future work here.
 - **Scan commit messages as well as files.** The first scan of the history looked only at
   changed lines and missed a local path in a commit message. The check after the rewrite
   caught it, and the rewrite was run again with a rule for messages.
+- **A placeholder in a shipped file needs a place for the real value.** Replacing the portal
+  address with a placeholder was one line. Keeping the program, the evals and the capture
+  tool working took a git-ignored local copy, one function that says which settings file is
+  in use, and two rule tests. Ask where the real value will live before removing it.
 - **Keep a plan to its own repo.** A note in the draft plan about a different repository
   puzzled the user and was removed. Raise such things in conversation, not in the plan.
 

@@ -44,6 +44,11 @@ SETTINGS_ENVIRONMENT_VARIABLE = "RACK_POWER_CSV_SETTINGS"
 DEFAULT_SETTINGS_FILE = Path("config") / "settings.toml"
 
 
+def default_settings_file() -> Path:
+    """The settings file used when none is named: the environment's choice, else the shipped one."""
+    return Path(os.environ.get(SETTINGS_ENVIRONMENT_VARIABLE, DEFAULT_SETTINGS_FILE))
+
+
 class ExitCode(IntEnum):
     OK = 0
     USAGE = 1
@@ -189,7 +194,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--settings",
         type=Path,
-        default=Path(os.environ.get(SETTINGS_ENVIRONMENT_VARIABLE, DEFAULT_SETTINGS_FILE)),
+        default=default_settings_file(),
         help=f"settings file; default ${SETTINGS_ENVIRONMENT_VARIABLE} or {DEFAULT_SETTINGS_FILE}",
     )
     parser.add_argument("--version", action="version", version=PROGRAM)

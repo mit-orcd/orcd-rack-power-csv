@@ -31,6 +31,12 @@ You need [uv](https://docs.astral.sh/uv/) and an account that can log in to the 
     cd orcd-rack-power-csv
     uv sync
     uv run playwright install chromium
+    cp config/settings.toml config/settings.local.toml
+    export RACK_POWER_CSV_SETTINGS=config/settings.local.toml
+
+The shipped settings file names no portal. Open `config/settings.local.toml`, which git
+ignores, and set `base_url` to the address of the portal page. Then:
+
     uv run rack-power-csv auth login
     uv run rack-power-csv probe
     uv run rack-power-csv collect
