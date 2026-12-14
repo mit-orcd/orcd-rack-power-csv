@@ -39,8 +39,8 @@ You should see the program name and a version number.
 ## 3. What next
 
 1. [Log in](use-log-in.md).
-2. [Record what the portal has](use-probe.md). The repo already contains a topology file from
-   the last probe, so this step can wait if you only want a quick reading.
+2. [Record what the portal has](use-probe.md). A fresh copy of the repo has no topology file,
+   so this step comes before the first reading.
 3. [Take a reading](use-collect.md).
 
 ## 4. If something goes wrong

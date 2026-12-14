@@ -5,7 +5,8 @@ answering and what it led to. Typing errors are preserved. Quoted text is exempt
 markdown rules.
 
 The work was done by an AI coding agent (Claude Code) working in the parent directory
-`~/projects/power-work-r9/`. All of it took place on 2026-12-13.
+`~/projects/power-work-r9/`. Sections 1 to 8 took place on 2026-12-13, and
+sections 9 to 12 on 2026-12-14.
 
 ## 1. The opening request
 
@@ -157,3 +158,70 @@ when something was not found rather than guess.
 
 What the two surveys found is summarised in [`lessons.md`](lessons.md) section 1 and in
 plan 01 section 2.
+
+## 9. The publication request
+
+**Context:** the next day. Version 1 and its documents were complete on the branch
+`docs-and-evals`, the repo had no remote, and the session was again in plan mode.
+
+    look at the code in the repo in this directory.
+    make a plan to create a public repo at https://github.com/mit-orcd for this code.
+    choose a sensible name that fits the repo and include in the plan and plan to use an MIT license.
+    look through all the code carefully to make sure no secretes would be leaked and anything
+    that is not generic code is in .gitignore
+
+**What it led to:** an audit of every tracked file and every commit, then two questions
+(section 10), then plan 04.
+
+**Things to notice in it:**
+
+- It asks for two different checks. "No secrets" is about credentials. "Anything that is not
+  generic code" is wider: it covers facts about the facility, which are not secret in the
+  usual sense but are not code either.
+- It says `.gitignore`, but a file that was once committed stays in the history however it is
+  ignored afterwards. Meeting the intent needed more than the words asked for.
+
+## 10. Questions the agent asked about publishing, and the replies
+
+**Context:** the audit found no credentials. It found the topology file tracked and present in
+one earlier commit, and observed facility facts in the recon record, the plans and the history.
+The agent asked two questions, each with three options and a recommendation.
+
+1. *The topology file:* rewrite history so that it appears in no commit (recommended), publish
+   one fresh commit with no earlier history, or keep the file public.
+2. *Observed facts:* drop only the pod power totals from the recon record (recommended),
+   publish everything as written, or remove every observed value.
+
+The user chose from the question form:
+
+    Rewrite history (Recommended)
+
+    Drop power totals only (Recommended)
+
+**What it led to:** the topology file is git-ignored and absent from every published commit;
+the recon record keeps its counts and loses its power totals.
+
+## 11. A question about the plan, and the name
+
+**Context:** the first draft of plan 04 carried a note about a repository other than this one.
+The user stopped the approval and asked what the note was doing there. Their message quoted
+the note, so it is summarised here and not given word for word: it asked for the note to be
+explained, and ended "I have no idea why that would be needed here?"
+
+**What it led to:** the note was not needed, and was removed. A plan stays within its own repo.
+
+**Context:** the plan was presented again with the name the agent had chosen, which was the
+command name on its own.
+
+    Lets call the repo orcd-rack-power-csv, can you fix that in the plan
+
+**What it led to:** the repo is named `orcd-rack-power-csv`, with the `orcd-` prefix most
+repos in the org carry. The package and the command keep the name `rack-power-csv`.
+
+## 12. Approval of plan 04
+
+**Context:** plan 04 was presented a third time, with the note removed and the name changed.
+
+The user approved it through the plan approval control, with no text.
+
+**What it led to:** the work recorded in plan 04 and its outcome section.

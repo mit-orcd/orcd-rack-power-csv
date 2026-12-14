@@ -71,6 +71,13 @@ def test_shipped_settings_file_is_valid_and_holds_only_declared_keys():
     load_settings(REPO / "config" / "settings.toml")
 
 
+def test_shipped_topology_file_is_ignored_by_git():
+    topology_file = load_settings(REPO / "config" / "settings.toml").paths.topology_file
+    ignored = (REPO / ".gitignore").read_text().splitlines()
+
+    assert topology_file.relative_to(REPO).as_posix() in ignored
+
+
 def test_column_names_are_written_only_in_the_schema():
     distinctive = {name for name in (*schema.RACK_COLUMNS, *schema.SUMMARY_COLUMNS) if "_" in name}
 

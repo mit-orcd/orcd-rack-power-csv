@@ -9,6 +9,9 @@ dependencies = [
     "playwright>=1.50,<2",
 ]
 
+[project.urls]
+Repository = "https://github.com/mit-orcd/orcd-rack-power-csv"
+
 [project.scripts]
 rack-power-csv = "rack_power_csv.cli:main"
 

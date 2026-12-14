@@ -1,8 +1,10 @@
-# make_realtime_rack_summary_csv
+# orcd-rack-power-csv
 
 Reads the MGHPCC energy portal (`https://portal.mghpcc.org/energy/pod/`) and writes the current
 power use of every rack to CSV, with a summary by pod, by row and in total. Each run goes into
 its own timestamped directory, so repeated runs form a time series.
+
+The repo is `mit-orcd/orcd-rack-power-csv`; the command it provides is `rack-power-csv`.
 
 > **Working on the code, or an AI agent?** Start with [`AGENTS.md`](AGENTS.md).
 > **Using the tool?** Start with the [how-to guides](docs/howto/README.md).
@@ -15,7 +17,7 @@ Version 1 is implemented and has been run against the live portal. It provides o
 | Step | Command | What it does |
 |---|---|---|
 | Log in | `auth login` | A person logs in to the portal once, in a browser window; the session is kept |
-| Probe | `probe` | Reads which rows, pods and racks the portal has, and writes `config/topology.json` |
+| Probe | `probe` | Reads which rows, pods and racks the portal has, and writes `config/topology.json`, which stays on your machine and is not committed |
 | Collect | `collect` | Reads the current power of every rack and writes one timestamped run |
 
 Not built yet: scheduling, plotting, phase currents and alert history. What is known about
@@ -25,6 +27,8 @@ each is in [`docs/roadmap.md`](docs/roadmap.md).
 
 You need [uv](https://docs.astral.sh/uv/) and an account that can log in to the portal.
 
+    git clone https://github.com/mit-orcd/orcd-rack-power-csv.git
+    cd orcd-rack-power-csv
     uv sync
     uv run playwright install chromium
     uv run rack-power-csv auth login

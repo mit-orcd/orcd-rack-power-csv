@@ -10,9 +10,9 @@ Produce CSV files of current power use for every rack shown under
 `https://portal.mghpcc.org/energy/pod/`, plus a summary by pod, by row and in total, in
 timestamped directories suitable for later time series work.
 
-**State:** version 1 is implemented (plan 02) and verified against the live portal; documents,
-history and evals are in place (plan 03). Scheduling and plotting are not built; candidate
-next phases are in [`docs/roadmap.md`](docs/roadmap.md).
+**State:** version 1 is implemented (plan 02), verified against the live portal, documented
+(plan 03), and has its remote at `mit-orcd/orcd-rack-power-csv` (plan 04). Scheduling and
+plotting are not built; candidate next phases are in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## 2. Navigation map
 
@@ -59,7 +59,7 @@ These are binding. They exist so that what the probe finds is written down once 
 - **Settings** (how the program behaves) live in `config/settings.toml`. Values are written
   there and nowhere else; `settings.py` declares keys and types and carries no defaults.
 - **Topology** (which rows, pods and racks exist) lives in `config/topology.json`. Only the
-  probe command writes it. It is never edited by hand.
+  probe command writes it. It is never edited by hand and, being git-ignored, never committed.
 - **One reader each.** Only `settings.py` reads the settings file and only `topology.py` reads
   or writes the topology file. `cli.py` loads them once and passes the objects down. Nothing
   reads config at import time.
@@ -116,4 +116,4 @@ All markdown follows `agent-rules/RULES_FOR_MDR_MARKDOWN.md`: tilde fences only,
 hints except `mermaid`, no horizontal rules, prose between fences, and 4-space indented blocks
 for shell, JSON, CSV and file trees. `tests/test_docs.py` checks these and that links resolve.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14

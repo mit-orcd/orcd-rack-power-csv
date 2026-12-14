@@ -83,3 +83,15 @@ leave the old entry in place.
 | D-40 | No parallel fetching and no browser-free fetching | Unproven against this portal; the proven route is fast enough | Default, plan 02 section 12 |
 
 What is known about each of the items in section 6 is in [`../roadmap.md`](../roadmap.md).
+
+## 7. Publication
+
+| Id | Decision | Why | Source |
+|---|---|---|---|
+| D-43 | The topology file is git-ignored and never committed. This replaces D-12 | It is the layout of the facility, not generic code; a rule test keeps it ignored | User, prompts 9 and 10 |
+| D-44 | The repo is `mit-orcd/orcd-rack-power-csv`; the package and the command stay `rack-power-csv` | The user chose the name; renaming the command would change every guide for no gain | User, prompt 11 |
+| D-45 | History was rewritten before publishing, so the topology file and local paths appear in no commit. Commit hashes changed | Ignoring a file does not remove it from earlier commits | User, prompt 10 |
+| D-46 | The recon record gives no pod power totals; the counts of rows, pods and racks stay | The user's choice among three levels of redaction | User, prompt 10 |
+| D-47 | The license stays MIT, with `mit-orcd` as the holder | Asked for, and already so | User, prompt 9 |
+| D-48 | The repo is created private, checked from a fresh clone, and made public only on the user's word | Publishing cannot be taken back | Default, plan 04 |
+| D-49 | Only `main` is pushed; work still happens on a branch per phase | One public line of history; D-04 otherwise stands | Default, plan 04 |

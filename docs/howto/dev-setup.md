@@ -37,7 +37,7 @@ In this order; about twenty minutes in all.
     pyproject.toml, uv.lock   project definition and pinned dependencies
     config/
       settings.toml           how the program behaves; edited by hand
-      topology.json           what exists on the portal; written only by probe
+      topology.json           what exists on the portal; written only by probe; git-ignored
     src/rack_power_csv/       the program
       cli.py                  wiring: arguments, config loading, session, exit codes
       settings.py             settings file

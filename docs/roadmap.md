@@ -96,9 +96,6 @@ once whether the portal accepts it.
 - **A "latest run" pointer.** A stable path to the most recent run, for consumers that want
   only the current values.
 - **Probe on a schedule.** A periodic probe would keep the topology current without a person
-  noticing drift. The topology is committed, so an automated probe would need a decision about
-  who commits.
+  noticing drift. The topology file is local and git-ignored, so an automated probe has
+  nothing to commit; each machine keeps its own.
 - **Other machines.** Everything has run on one macOS machine. Linux has not been tried.
-- **A remote for the repo.** The sibling projects are on GitHub under `mit-orcd`. This repo has
-  no remote. The topology file holds facility layout; decide whether that should be public
-  before publishing.

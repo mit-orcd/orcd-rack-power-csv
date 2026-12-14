@@ -20,7 +20,7 @@ from run_checks import check_run
 
 from rack_power_csv.cli import ExitCode, connect, main
 from rack_power_csv.settings import describe, load_settings
-from rack_power_csv.topology import load_topology
+from rack_power_csv.topology import TopologyNotFound, load_topology
 
 SETTINGS_FILE = Path(__file__).resolve().parents[1] / "config" / "settings.toml"
 PROBE_ADVICE = "the topology file is out of date; run: uv run rack-power-csv probe"
@@ -33,7 +33,10 @@ def settings():
 
 @pytest.fixture(scope="module")
 def topology(settings):
-    return load_topology(settings.paths.topology_file)
+    try:
+        return load_topology(settings.paths.topology_file)
+    except TopologyNotFound:
+        pytest.exit("No topology file. Run: uv run rack-power-csv probe", returncode=2)
 
 
 @pytest.fixture(scope="module", autouse=True)

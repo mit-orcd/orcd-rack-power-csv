@@ -107,7 +107,8 @@ All in one commit:
 ## 8. Hand over
 
 Tell the user what was built, what was checked and how, what departed from the plan, and what
-is still unknown. Nothing is pushed, and merging into `main` is the user's decision.
+is still unknown. Nothing is pushed to the public remote unless the user asks, and merging
+into `main` is the user's decision.
 
 ## 9. A checklist
 

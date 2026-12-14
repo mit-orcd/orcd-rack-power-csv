@@ -18,3 +18,22 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Facility layout, written by the probe command: local to each machine, never committed
+config/topology.json
+
+# Session and secret files this program or a browser could write
+cookies.json
+*.har
+.env
+.env.*
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Local agent settings
+.claude/settings.local.json

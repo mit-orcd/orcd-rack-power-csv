@@ -5,7 +5,7 @@ them from the portal and writes them to `config/topology.json`. `collect` then r
 
 Run a probe:
 
-- once after installing, if the committed topology file is old
+- once after installing: a fresh copy of the repo has no topology file
 - when `collect` reports racks that differ from the topology
 - from time to time, to pick up racks added to pods that were empty
 
@@ -45,12 +45,15 @@ and the file is not touched.
 
 ## 4. Keep the result
 
-The topology file is tracked by git so that its history shows when the facility changed.
-After a probe that wrote the file, review and commit it:
+The topology file describes the facility, so git ignores it and it is never committed. It
+stays on the machine that ran the probe; another machine makes its own. Check that git is
+leaving it alone:
 
-    git diff config/topology.json
-    git add config/topology.json
-    git commit -m "Update topology from probe"
+    git status --short config/
+
+This prints nothing for the topology file. A probe that writes the file prints what changed,
+and each run's `run.json` records the generation time and checksum of the topology it used, so
+a change at the facility can still be dated from the runs.
 
 ## 5. What the probe does and does not do
 

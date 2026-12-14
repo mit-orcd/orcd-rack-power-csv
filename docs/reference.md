@@ -43,7 +43,7 @@ Progress messages go to standard error. Results go to standard output.
 | Path | What it is | In git |
 |---|---|---|
 | `config/settings.toml` | How the program behaves; edited by hand | Yes |
-| `config/topology.json` | Which rows, pods and racks exist; written only by `probe` | Yes |
+| `config/topology.json` | Which rows, pods and racks exist; written only by `probe` | No; it is git-ignored and local to each machine |
 | `data/` | The runs | No |
 | The state directory (see `auth.state_dir`) | The saved login: a `browser/` profile and `cookies.json` | No; it is outside the repo |
 

@@ -6,7 +6,8 @@ directory. Each run is one point in the time series.
 ## 1. Before you start
 
 - A valid login: `uv run rack-power-csv auth status`. See [Log in](use-log-in.md).
-- A topology file. The repo has one; refresh it with [a probe](use-probe.md) if it is old.
+- A topology file. A fresh copy of the repo has none: make it with [a probe](use-probe.md),
+  and refresh it the same way if it is old.
 
 ## 2. Take the reading
 

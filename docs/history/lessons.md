@@ -93,6 +93,20 @@ These came from the user's own words and apply to all future work here.
 - **Record departures where the plan is.** Plan 02 ends with a section listing where the build
   differs from it and why. An approved plan is not rewritten to match what was built.
 
+- **Ignoring a file does not unpublish it.** The topology file had been committed once, so
+  adding it to `.gitignore` would still have published it in an earlier commit. Before a repo
+  goes public, check the history as well as the tip.
+- **Decide what is public before committing what was probed.** Committing the topology was a
+  reasonable default for a private repo and the wrong one for a public repo. Changing it later
+  meant rewriting every commit.
+- **A careful history can carry what should not be published.** The record of prompts, plans
+  and lessons held local paths and a remark about another project. Read the history documents
+  as closely as the code before publishing.
+- **Publish in two steps.** The repo was created private, cloned fresh and checked, and only
+  then made public. The fresh clone also showed what a new user gets: no topology file.
+- **Keep a plan to its own repo.** A note in the draft plan about a different repository
+  puzzled the user and was removed. Raise such things in conversation, not in the plan.
+
 ## 5. Lessons about the code
 
 - **`argparse` exits with 2 on a usage error.** That clashed with "2 means login required".

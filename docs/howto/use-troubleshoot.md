@@ -40,7 +40,7 @@ last command, run `echo $?` straight after it.
 | Message | Cause | Fix |
 |---|---|---|
 | `no topology file at ...; run: rack-power-csv probe` | `collect` was run before any probe | [Run a probe](use-probe.md) |
-| `... is not a valid topology file ...` | The file was edited by hand or is damaged | Restore it with `git checkout config/topology.json`, or run a probe |
+| `... is not a valid topology file ...` | The file was edited by hand or is damaged | [Run a probe](use-probe.md); it replaces the file |
 | `the topology was probed from ... but the settings point at ...` | `portal.base_url` was changed after the last probe | Run a probe |
 | `the topology holds no racks` | The last probe found nothing | Run a probe; if it still finds nothing, look at the portal in a browser |
 | `N racks differ from the topology (see the status column)` | Racks were added or removed at the facility since the last probe. Not an error | Run a probe when convenient. Look for `missing` and `unexpected` in the `status` column of `racks.csv` to see which |

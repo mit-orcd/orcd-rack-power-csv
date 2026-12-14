@@ -20,13 +20,13 @@ does not go in.
 
 ## 2. Offline tests
 
-In `tests/`: 185 tests on the program, plus the document tests, whose number grows with the
+In `tests/`: 186 tests on the program, plus the document tests, whose number grows with the
 number of documents. They use a fake portal and invented rows, pods and racks, and need no
 network, browser or login.
 
 | File | Tests | What it protects |
 |---|---|---|
-| `test_rules.py` | 9 | The configuration rules: where each kind of knowledge may be written. See section 3 |
+| `test_rules.py` | 10 | The configuration rules: where each kind of knowledge may be written. See section 3 |
 | `test_settings.py` | 24 | The settings loader is strict: missing, unknown, mistyped and out-of-range keys each fail and name the key; paths resolve against the settings file |
 | `test_schema.py` | 5 | Column order, number and time formats, and that an absent reading renders as an empty cell |
 | `test_portal_pure.py` | 36 | URL building, recognising the portal page, reading the selectors, and parsing a pod response in every shape seen or feared |
@@ -48,6 +48,7 @@ These tests are what make the configuration rules in `AGENTS.md` real.
 |---|---|
 | `test_no_rack_name_in_source_or_settings` | Anything shaped like a rack name appears in `src/` or `config/settings.toml` |
 | `test_shipped_settings_file_is_valid_and_holds_only_declared_keys` | The committed settings file has a key the code does not declare, or lacks one it does |
+| `test_shipped_topology_file_is_ignored_by_git` | `.gitignore` no longer lists the topology file the shipped settings name, so facility layout could be committed |
 | `test_column_names_are_written_only_in_the_schema` | A multi-word CSV column name is written as a literal outside `schema.py` |
 | `test_topology_file_fields_are_written_only_in_the_topology_module` | A topology field name is written outside `topology.py` |
 | `test_url_parameter_names_are_written_only_in_the_protocol_module` | A portal query parameter name is written outside `portal/protocol.py` |
@@ -112,12 +113,13 @@ to a temporary directory.
 | `test_one_pod_still_parses_into_complete_readings` | A pod response still has the shape the parser expects: every rack with a side and a power value |
 | `test_collect_writes_a_run_that_conforms_to_the_contract` | The whole path works end to end and the run passes the run checker |
 
-**Reading a failure.** The message says which of three things has happened:
+**Reading a failure.** The message says which of four things has happened:
 
 | Message mentions | Meaning | What to do |
 |---|---|---|
 | "No valid portal login" | The session has expired. Not a regression | `uv run rack-power-csv auth login`, then rerun |
-| "the topology file is out of date" | Racks, rows or pods have changed at the facility. Not a regression | `uv run rack-power-csv probe`, commit the topology, then rerun |
+| "No topology file" | This copy of the repo has not been probed yet. Not a regression | `uv run rack-power-csv probe`, then rerun |
+| "the topology file is out of date" | Racks, rows or pods have changed at the facility. Not a regression | `uv run rack-power-csv probe`, then rerun |
 | Anything else | The portal has changed its page or responses, or the program has regressed | Compare with the recon record; see [`howto/dev-extend.md`](howto/dev-extend.md) section 5 |
 
 **Last known good:** 2026-12-13, 3 passed in 87 seconds.
