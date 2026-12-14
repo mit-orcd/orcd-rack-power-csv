@@ -87,7 +87,7 @@ not guess. The recon was also narrowed to requests the page itself advertises.
 
 The user approved it through the plan approval control, with no text.
 
-**What it led to:** the repo scaffold (commit `aa3cd15`), then the live recon.
+**What it led to:** the repo scaffold (commit `2452851`), then the live recon.
 
 ## 5. The login retry
 
@@ -98,7 +98,7 @@ now, report that the login did not work in that window, or skip the recon.
     Retry now, I'm ready
 
 **What it led to:** a second window, a successful login, seven paced requests, the recon record
-and plan 02 (commit `223cd99`).
+and plan 02 (commit `de1ddba`).
 
 ## 6. Approval of plan 02
 
