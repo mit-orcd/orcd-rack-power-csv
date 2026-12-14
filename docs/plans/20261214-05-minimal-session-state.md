@@ -167,7 +167,7 @@ holding one cookie, and the program can no longer save anything else.
 
 **What was checked, and passed:**
 
-- The three gates: 307 tests, of which 46 are new.
+- The three gates: 307 tests, of which 47 on the program are new.
 - The state checker on the state as it was found: 28 problems, being the 26 other-site
   cookies, `csrftoken`, and the browser profile of 317 files. After the cleanup: `OK`.
 - From the cleaned state: `auth status`, a dry-run probe reporting no changes, and the live
