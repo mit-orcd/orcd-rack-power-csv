@@ -12,9 +12,12 @@ program has regressed. See docs/testing.md.
 
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 import pytest
 from builders import to_toml
 from run_checks import check_run
+from state_checks import check_state
 
 from rack_power_csv.cli import ExitCode, connect, default_settings_file, main
 from rack_power_csv.settings import describe, load_settings
@@ -89,3 +92,10 @@ def test_collect_writes_a_run_that_conforms_to_the_contract(settings, topology, 
     assert check_run(runs[0]) == []
     racks = (runs[0] / "racks.csv").read_text().splitlines()[1:]
     assert len(racks) >= topology.rack_count
+
+
+def test_saved_login_holds_only_what_the_portal_needs(settings):
+    """Makes no request: it reads the state directory and judges what is there."""
+    host = urlsplit(settings.portal.base_url).hostname
+
+    assert check_state(settings.auth.state_dir, host) == []
