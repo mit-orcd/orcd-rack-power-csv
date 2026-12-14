@@ -10,6 +10,7 @@ recorded here, and listed in the table below, before the work it describes begin
 | 01 | [Bootstrap the repo and write the version 1 plan](20261213-01-bootstrap-and-plan-v1.md) | 2026-12-13 | implemented |
 | 02 | [Version 1: probe and collect](20261213-02-v1-probe-and-collect.md) | 2026-12-13 | implemented |
 | 03 | [Documentation, development history and repeatable evals](20261213-03-docs-history-and-evals.md) | 2026-12-13 | implemented |
+| 04 | [Publish the repo as mit-orcd/orcd-rack-power-csv](20261214-04-publish-to-github.md) | 2026-12-14 | approved, in progress |
 
 ## 2. Rules
 
