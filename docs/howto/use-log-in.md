@@ -34,9 +34,10 @@ You should then see:
 
 ## 3. Things to know
 
-- **Where the session is kept.** In the state directory named by `auth.state_dir` in
-  `config/settings.toml`, outside the repo. It holds login cookies. Do not copy it into the
-  repo or share it.
+- **Where the session is kept.** In the state directory named by `auth.state_dir` in your
+  settings file: as shipped, `state/` at the repo root, which git ignores. Nothing is written
+  to your home directory. It holds login cookies, so do not share it, and leave it out of any
+  copy or archive you make of the repo.
 - **How long it lasts.** Not measured. A session has been seen to last at least several hours.
   When it lapses, `probe` and `collect` stop with exit code 2 and tell you to log in.
 - **Only this command opens a window.** `probe` and `collect` never do, so they are safe to

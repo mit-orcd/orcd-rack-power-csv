@@ -61,6 +61,7 @@ In this order; about twenty minutes in all.
       portal-recon-*.md       what the live portal returned, by date
     agent-rules/              markdown and diagram rules
     data/                     runs; not in git
+    state/                    the saved login; not in git
     recon/                    scratch space for portal captures and scripts; not in git
 
 ## 4. How a command flows through the code

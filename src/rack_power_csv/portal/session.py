@@ -2,8 +2,8 @@
 
 The portal has no API key: a person logs in through a browser, and the session
 is kept in a Chromium profile plus a cookie file, both in the state directory
-outside the repo. Requests then go through the browser context without
-rendering any page.
+the settings name, which is never committed. Requests then go through the
+browser context without rendering any page.
 
 Ported, in reduced form, from the sibling project
 ``monitoring/rewrites/20260503-python-clean-b25c`` (``mghpcc_power/portal/auth.py``,

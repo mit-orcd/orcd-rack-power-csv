@@ -20,6 +20,7 @@ SKIPPED_DIRECTORIES = {
     "agent-rules",
     "recon",
     "data",
+    "state",
     ".pytest_cache",
     ".ruff_cache",
 }

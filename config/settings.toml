@@ -14,7 +14,7 @@ max_attempts = 3
 retry_backoff_seconds = 5
 
 [auth]
-state_dir = "~/.local/state/make-realtime-rack-summary-csv"
+state_dir = "../state"
 login_timeout_seconds = 300
 
 [paths]

@@ -2,7 +2,9 @@
 data/
 recon/
 
-# Session state must live outside the repo; ignore the usual names in case one lands here
+# Session state: the saved login, in the state directory the shipped settings name, and the
+# usual names for such files in case one lands elsewhere. It holds login cookies
+state/
 auth.json
 .browser_data/
 *.cookies

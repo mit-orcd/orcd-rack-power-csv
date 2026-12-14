@@ -97,5 +97,6 @@ What is known about each of the items in section 6 is in [`../roadmap.md`](../ro
 | D-51 | The shipped settings file names no portal: `portal.base_url` is the placeholder `https://PORTAL_PATH` | Asked for directly | User, prompt 14 |
 | D-52 | The real portal address lives in `config/settings.local.toml`, git-ignored and chosen with the existing `RACK_POWER_CSV_SETTINGS` variable; the evals and the capture tool read the same file as the command line | The program must still run somewhere, and an edited shipped file would sooner or later be committed. Two rule tests guard it | Default, following prompt 14 |
 | D-53 | The one real rack name in plan 01 was replaced by an invented one, in every commit | Asked for; it was the last piece of the facility layout in the repo | User, prompt 15 |
+| D-54 | Session state is kept in `state/` at the repo root, git-ignored, not in the home directory. This replaces D-18 | The user did not want the program cluttering people's home directories. A rule test keeps the directory ignored, since it holds login cookies | User, prompt 16 |
 | D-50 | The repo stays private until the user has looked it over | The user's reply when asked whether to make it public | User, prompt 13 |
 | D-49 | Only `main` is pushed; work still happens on a branch per phase | One public line of history; D-04 otherwise stands | Default, plan 04 |

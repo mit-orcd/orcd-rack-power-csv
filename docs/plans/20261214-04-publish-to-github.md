@@ -225,3 +225,10 @@ and earlier commits of the settings file. You asked for the settings line only.
 rewritten a second time to replace it with an invented name in every commit, and `main` was
 force-pushed to the private repo. The commit ids cited in `docs/history/` were updated again.
 The local backup of the original history is unchanged.
+
+**The saved login is kept in the repo, not the home directory.** A third request. The shipped
+`auth.state_dir` is now `../state`, which is `state/` at the repo root, and `.gitignore` lists
+it. A rule test fails if the directory the shipped settings name is not ignored, because it
+holds login cookies. Your existing login was moved there from your home directory and still
+works. Earlier commits of the settings file still show the old path; it is not sensitive and
+the history was not rewritten for it.

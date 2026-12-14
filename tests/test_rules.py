@@ -81,6 +81,13 @@ def test_local_settings_file_is_ignored_by_git():
     assert "config/settings.local.toml" in (REPO / ".gitignore").read_text().splitlines()
 
 
+def test_shipped_state_directory_is_ignored_by_git():
+    state_dir = load_settings(REPO / "config" / "settings.toml").auth.state_dir
+    ignored = (REPO / ".gitignore").read_text().splitlines()
+
+    assert state_dir.relative_to(REPO).as_posix() + "/" in ignored
+
+
 def test_shipped_topology_file_is_ignored_by_git():
     topology_file = load_settings(REPO / "config" / "settings.toml").paths.topology_file
     ignored = (REPO / ".gitignore").read_text().splitlines()

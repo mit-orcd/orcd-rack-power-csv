@@ -20,13 +20,13 @@ does not go in.
 
 ## 2. Offline tests
 
-In `tests/`: 190 tests on the program, plus the document tests, whose number grows with the
+In `tests/`: 191 tests on the program, plus the document tests, whose number grows with the
 number of documents. They use a fake portal and invented rows, pods and racks, and need no
 network, browser or login.
 
 | File | Tests | What it protects |
 |---|---|---|
-| `test_rules.py` | 12 | The configuration rules: where each kind of knowledge may be written. See section 3 |
+| `test_rules.py` | 13 | The configuration rules: where each kind of knowledge may be written. See section 3 |
 | `test_settings.py` | 24 | The settings loader is strict: missing, unknown, mistyped and out-of-range keys each fail and name the key; paths resolve against the settings file |
 | `test_schema.py` | 5 | Column order, number and time formats, and that an absent reading renders as an empty cell |
 | `test_portal_pure.py` | 36 | URL building, recognising the portal page, reading the selectors, and parsing a pod response in every shape seen or feared |
@@ -50,6 +50,7 @@ These tests are what make the configuration rules in `AGENTS.md` real.
 | `test_shipped_settings_file_is_valid_and_holds_only_declared_keys` | The committed settings file has a key the code does not declare, or lacks one it does |
 | `test_shipped_settings_file_names_no_real_portal` | The shipped settings file carries a portal address other than the placeholder |
 | `test_local_settings_file_is_ignored_by_git` | `.gitignore` no longer lists the local settings file, so a real portal address could be committed |
+| `test_shipped_state_directory_is_ignored_by_git` | `.gitignore` no longer lists the state directory the shipped settings name, so login cookies could be committed |
 | `test_shipped_topology_file_is_ignored_by_git` | `.gitignore` no longer lists the topology file the shipped settings name, so facility layout could be committed |
 | `test_column_names_are_written_only_in_the_schema` | A multi-word CSV column name is written as a literal outside `schema.py` |
 | `test_topology_file_fields_are_written_only_in_the_topology_module` | A topology field name is written outside `topology.py` |

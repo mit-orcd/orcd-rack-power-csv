@@ -36,7 +36,7 @@ The commit ids are those of the published history, which was rewritten on 2026-1
 | 14:44 | Milestone 6 | README, AGENTS, plan outcome | Commit `677bcc1` |
 | 15:18 | User test | The user ran `collect` themselves | A third run on disk |
 | 17:00 | Documentation | The user asked for documents, history and evals (prompt 7) | Plan 03; branch `docs-and-evals`; 185 program tests, document tests, 3 live evals |
-| 12-14 | Publication | The user asked for a public repo (prompt 9). Audit of files and history; two questions answered (prompt 10); the topology file untracked; history rewritten; repo created private and checked from a fresh clone; the user chose to keep it private for now (prompt 13). Then the portal address in the shipped settings became a placeholder (prompt 14) and the last real rack name was removed with a second rewrite (prompt 15) | Plan 04; `mit-orcd/orcd-rack-power-csv`, private |
+| 12-14 | Publication | The user asked for a public repo (prompt 9). Audit of files and history; two questions answered (prompt 10); the topology file untracked; history rewritten; repo created private and checked from a fresh clone; the user chose to keep it private for now (prompt 13). Then the portal address in the shipped settings became a placeholder (prompt 14) the last real rack name was removed with a second rewrite (prompt 15), and the saved login moved from the home directory into a git-ignored `state/` in the repo (prompt 16) | Plan 04; `mit-orcd/orcd-rack-power-csv`, private |
 
 ## 2. Repeating the development
 

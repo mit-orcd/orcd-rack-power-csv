@@ -6,7 +6,7 @@ markdown rules.
 
 The work was done by an AI coding agent (Claude Code) working in the parent directory
 `~/projects/power-work-r9/`. Sections 1 to 8 took place on 2026-12-13, and
-sections 9 to 15 on 2026-12-14.
+sections 9 to 16 on 2026-12-14.
 
 ## 1. The opening request
 
@@ -266,3 +266,18 @@ section 14 was under way. The quotation is given here with the rack name left ou
 **What it led to:** a second rewrite of the history, replacing that name with an invented one
 in every commit, and a forced push to the private repo. Commit ids changed again; the ones
 cited in this directory are those of the final history.
+
+## 16. Where the saved login is kept
+
+**Context:** the shipped settings kept the saved login in a directory under the user's home.
+
+    I don't want this
+
+    state_dir = "~/.local/state/make-realtime-rack-summary-csv"
+
+    cluttering up peoples home directories.
+    Create a local state directory in the repo that is .gitignored and use that.
+
+**What it led to:** the shipped `auth.state_dir` is `state/` at the repo root, which git
+ignores, and a rule test keeps it ignored. The user's existing login was moved there. This
+reverses the earlier decision that session state lives outside the repo.

@@ -46,7 +46,7 @@ Progress messages go to standard error. Results go to standard output.
 | `config/settings.local.toml` | Your copy of the settings, with the real portal address; chosen with `RACK_POWER_CSV_SETTINGS` | No; it is git-ignored |
 | `config/topology.json` | Which rows, pods and racks exist; written only by `probe` | No; it is git-ignored and local to each machine |
 | `data/` | The runs | No |
-| The state directory (see `auth.state_dir`) | The saved login: a `browser/` profile and `cookies.json` | No; it is outside the repo |
+| `state/` (the state directory; see `auth.state_dir`) | The saved login: a `browser/` profile and `cookies.json` | No; it is git-ignored |
 
 ## 4. Settings
 
@@ -66,7 +66,7 @@ is expanded.
 | `portal.request_timeout_seconds` | number, above 0 | How long to wait for one response |
 | `portal.max_attempts` | whole number, 1 or more | Tries per request before giving up |
 | `portal.retry_backoff_seconds` | number, 0 or more | Wait before a retry; multiplied by the number of retries so far |
-| `auth.state_dir` | path | Where the saved login is kept. Keep it outside the repo |
+| `auth.state_dir` | path | Where the saved login is kept. As shipped, `state/` at the repo root, which git ignores. If you move it, keep it somewhere git ignores or outside the repo |
 | `auth.login_timeout_seconds` | number, above 0 | How long `auth login` waits for the person |
 | `paths.topology_file` | path | The topology file |
 | `paths.output_root` | path | Where run directories are written |

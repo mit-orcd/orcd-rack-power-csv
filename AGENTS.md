@@ -102,8 +102,8 @@ and `tools/capture.py` (saves raw portal responses for study).
 ## 6. Things to know about the portal
 
 - **Login** is CILogon with institutional single sign-on. There is no API key.
-- **Session state** lives outside the repo, in the state directory named in the settings file,
-  and is never committed. Only one command can use it at a time.
+- **Session state** lives in the state directory named in the settings file: as shipped,
+  the git-ignored `state/`. It is never committed. Only one command can use it at a time.
 - **An expired login is not an error status.** It is a 200 HTML response whose final URL is
   off the portal. The client detects it from the final URL.
 - **Data** comes from a JSON view of the portal page, one request per row and pod. A position
